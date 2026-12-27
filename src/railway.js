@@ -173,10 +173,22 @@ function trainClaims(vehicle, position = trainPosition(vehicle), reservation = v
   return { tiles: keys, blocks: exclusive, usedBlocks };
 }
 
+// What a train currently holds, cached until it moves or the track changes: while one train looks for its
+// next safe position, the claims of all others are asked for dozens of times without changing.
+const heldClaimCache = new WeakMap();
+function heldClaims(vehicle) {
+  const blocks = railBlocks(), plan = vehicle.pathReservation, position = trainPosition(vehicle), cached = heldClaimCache.get(vehicle);
+  if (cached && cached.blocks === blocks && cached.path === vehicle.path && cached.position === position && cached.dir === vehicle.dir
+    && cached.cars === vehicle.carCount && cached.inDepot === vehicle.inDepot && cached.end === plan?.end && cached.direction === plan?.direction) return cached.claim;
+  const claim = trainClaims(vehicle);
+  heldClaimCache.set(vehicle, { blocks, path: vehicle.path, position, dir: vehicle.dir, cars: vehicle.carCount, inDepot: vehicle.inDepot, end: plan?.end, direction: plan?.direction, claim });
+  return claim;
+}
+
 function claimsAvailable(vehicle, claim, exclude = vehicle) {
   for (const other of game.vehicles) {
     if (other === exclude || other.type !== "train") continue;
-    const held = trainClaims(other);
+    const held = heldClaims(other);
     if ([...claim.tiles].some((key) => held.tiles.has(key)) || [...claim.blocks].some((key) => held.usedBlocks.has(key)) || [...held.blocks].some((key) => claim.usedBlocks.has(key))) return false;
   }
   return true;
@@ -267,7 +279,9 @@ function railSafePosition(vehicle, desired) {
   const commit = (next) => { if (plan && needsPlan(next)) vehicle.pathReservation = plan; };
   if (valid(limit)) { commit(limit); vehicle.signalWaiting = false; vehicle.reservationWaiting = false; return limit; }
   let low = 0, high = 1;
-  for (let i = 0; i < 24; i++) {
+  // A train already standing at its limit needs no search; this is the usual case while it waits.
+  const stuck = Math.abs(limit - position) > 1e-4 && !valid(position + vehicle.dir * 1e-4);
+  for (let i = 0; i < 24 && !stuck; i++) {
     const mid = (low + high) / 2;
     if (valid(position + (limit - position) * mid)) low = mid; else high = mid;
   }
@@ -375,7 +389,10 @@ function addSignal3d(tile) {
     back.position.set(0, 0.75, 0.07); group.add(back);
     traffic.lamps.push({ tile, lamp: back, direction: railOpposites[tile.signal.direction] });
   }
-  const arrow=makeSignalDirectionArrow3d(tile.signal,three.materials.signalArrow);
+  // Puzzles show the whole map at once, often on a phone: larger arrows, coloured by signal type.
+  const overview=typeof puzzleActive==="function"&&puzzleActive();
+  const arrow=makeSignalDirectionArrow3d(tile.signal,overview&&tile.signal.type==="path"?three.materials.signalArrowPath:three.materials.signalArrow);
+  if(overview)arrow.scale.set(2,1,1.4);
   arrow.position.set(world.x,0.16,world.z);three.staticGroup.add(arrow);
   three.staticGroup.add(group);
   traffic.lamps.push({ tile, lamp, direction: tile.signal.direction });

@@ -438,6 +438,8 @@ function restoreSave(text) {
 }
 
 function saveGame(quiet = false) {
+  // A running puzzle must never replace the stored free world.
+  if (typeof puzzleActive === "function" && puzzleActive()) return false;
   try {
     localStorage.setItem(saveKey, JSON.stringify(createSave()));
     management.invalidSave = false;

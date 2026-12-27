@@ -763,6 +763,7 @@ function monthlyAccounting() {
 }
 
 function update(deltaMs) {
+  if(typeof puzzleActive==="function"&&puzzleActive()){updatePuzzle(deltaMs);return;}
   if (game.speed === 0) return;
   let remaining=deltaMs/1000*game.speed;
   while(remaining>1e-9) {
@@ -962,6 +963,7 @@ function make3dMaterials() {
     signalRed: new THREE.MeshBasicMaterial({ color: 0xff4038 }),
     signalGreen: new THREE.MeshBasicMaterial({ color: 0x43ef79 }),
     signalArrow: new THREE.MeshBasicMaterial({ color: 0xfff4b0 }),
+    signalArrowPath: new THREE.MeshBasicMaterial({ color: 0x4fe3ec }),
     signalPath: new THREE.MeshLambertMaterial({ color: 0x168f9c })
   };
 }
@@ -1527,6 +1529,7 @@ function updateUi() {
   setText(ui.loan, money(game.loan));
   setText(ui.vehicles, String(game.vehicles.length));
   if (game.tasks && typeof updateTasks === "function") updateTasks();
+  if (typeof puzzleActive === "function" && puzzleActive()) updatePuzzleUi();
   const year = 1950 + Math.floor(game.month / 12);
   const monthName = ["Jan", "Feb", "Maerz", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"][game.month % 12];
   setText(ui.date, `${Math.floor(game.dayProgress) + 1}. ${monthName} ${year}`);
@@ -1601,6 +1604,7 @@ function onCanvasClick(event) {
   const tile = getTile(point.x, point.y);
   if (!tile) return;
   mapCoordinates.last={x:tile.x,y:tile.y};mapCoordinates.target=null;
+  if(typeof puzzleActive==="function"&&puzzleActive()){if(puzzleEditing()&&game.tool==="signal")cyclePuzzleSignal(puzzleSignalTile(tile,event));return;}
   if (["rail","road"].includes(game.tool)) return;
   if (game.tool === "station" && tile.station!==null){cancelConstruction();selectStation(game.stations[tile.station]);}
   else if (["station","signal","bulldoze"].includes(game.tool))previewMapAction(tile,game.tool);
@@ -1618,6 +1622,12 @@ function vehicleAt(x, y) {
     const tile = sampleVehiclePath(vehicle, 0).tile;
     return !vehicle.inDepot && Math.abs(tile.x - x) < 0.6 && Math.abs(tile.y - y) < 0.6;
   });
+}
+
+// Tools that draw along the map with one finger or the left mouse button.
+function drawingTool() {
+  if(typeof puzzleActive==="function"&&puzzleActive())return puzzleEditing()&&["rail","bulldoze"].includes(game.tool);
+  return ["rail","road"].includes(game.tool);
 }
 
 // On the narrow portrait layout the map is sticky under a scrolling bottom sheet: scroll the sheet back down to uncover it.
@@ -1723,6 +1733,8 @@ function applyMapInertia(ms) {
 function applyTouchDrawScroll(ms) {
   const draw=three.touchDraw;
   if(!draw||!three.ready||three.cab.vehicle||!construction.dragging)return;
+  // Puzzle maps fit the screen, and their outer tiles lie in the edge zone.
+  if(typeof puzzleActive==="function"&&puzzleActive())return;
   const rect=three.renderer.domElement.getBoundingClientRect(),margin=Math.min(48,rect.width*0.12,rect.height*0.12);
   const edge=(value,low,high)=>clamp(value<low+margin?(value-low-margin)/margin:value>high-margin?(value-high+margin)/margin:0,-1,1);
   const ex=edge(draw.clientX,rect.left,rect.right),ey=edge(draw.clientY,rect.top,rect.bottom);
@@ -1744,7 +1756,7 @@ function renderBuildLoupe() {
   const size=Math.round(clamp(Math.min(width,height)*0.34,96,150)),gap=56,x=draw.clientX-rect.left,y=draw.clientY-rect.top;
   // Stay below the HTML overlays on top of the canvas (camera buttons, task card).
   let minTop=8;
-  for(const overlay of [ui.cameraTools,document.getElementById("taskCard")])if(overlay&&!overlay.hidden)minTop=Math.max(minTop,overlay.getBoundingClientRect().bottom-rect.top+8);
+  for(const overlay of [ui.cameraTools,document.getElementById("taskCard"),document.getElementById("puzzleHead")])if(overlay&&!overlay.hidden&&overlay.offsetWidth>width*0.3)minTop=Math.max(minTop,overlay.getBoundingClientRect().bottom-rect.top+8);
   let left=x-size/2,top=y-gap-size;
   if(top<minTop){top=y-size/2;left=x+gap+size<=width-8?x+gap:x-gap-size;}
   left=Math.round(clamp(left,8,Math.max(8,width-size-8)));top=Math.round(clamp(top,minTop,Math.max(minTop,height-size-8)));
@@ -1804,7 +1816,7 @@ function bindMapTarget(target) {
     three.inertia=null;
     touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
     target.setPointerCapture(event.pointerId);event.preventDefault();
-    if(touches.size===1&&(game.tool==="rail"||game.tool==="road")) {
+    if(touches.size===1&&drawingTool()) {
       const point=pointerTile(event);
       if(getTile(point.x,point.y)){pendingPaint={id:event.pointerId,x:event.clientX,y:event.clientY,tile:point};gesture=null;return;}
     }
@@ -1898,11 +1910,11 @@ function bindMapTarget(target) {
       return;
     }
     // Left drag pans the map (touchpads have no middle button); with rail/road it needs Shift.
-    if(event.button===0&&(event.shiftKey||(game.tool!=="rail"&&game.tool!=="road"))) {
+    if(event.button===0&&(event.shiftKey||!drawingTool())) {
       leftPan={pointerId:event.pointerId,x:event.clientX,y:event.clientY};
       return;
     }
-    if (event.button === 0 && (game.tool === "rail" || game.tool === "road")) {
+    if (event.button === 0 && drawingTool()) {
       const point = pointerTile(event);
       if(!getTile(point.x,point.y))return;
       mapCoordinates.last={...point};mapCoordinates.target=null;

@@ -91,6 +91,7 @@ function beginConstruction(tile,kind) {
 
 function previewConstruction(tile) {
   if(!construction.start || construction.action || !tile)return;
+  if(typeof puzzleActive==="function"&&puzzleActive()){tracePuzzle(tile);updateConstructionUi();return;}
   const {start,kind}=construction;
   construction.end={x:tile.x,y:tile.y};
   construction.error="";construction.path=[];construction.bridge=null;construction.loop=null;
@@ -119,6 +120,7 @@ function previewConstruction(tile) {
 }
 
 function finishConstruction() {
+  if(typeof puzzleActive==="function"&&puzzleActive()){construction.dragging=false;finishPuzzleDrawing();return;}
   construction.dragging=false;construction.frozen=Boolean(construction.start);
   updateConstructionUi();
 }
