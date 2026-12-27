@@ -32,7 +32,8 @@ const { pathToFileURL } = require('node:url');
       const button = await page.locator('#puzzleButton').boundingBox();
       assert.ok(button.x >= 0 && button.x + button.width <= viewport.width && button.y >= 0 && button.y + button.height <= 90, 'Puzzle button is in the top bar');
       await page.locator('#puzzleButton').click();
-      assert.equal(await page.locator('#puzzleList button').count(), 8);
+      const count = await page.evaluate(() => PUZZLES.length);
+      assert.equal(await page.locator('#puzzleList button').count(), count);
       await page.locator('#puzzleList button').nth(2).click();
       assert.equal(await page.evaluate(() => puzzle.level.id), 'ausweiche');
       assert.ok(await page.locator('.topbar').isHidden() && await page.locator('.tool-grid').isHidden());
@@ -47,7 +48,7 @@ const { pathToFileURL } = require('node:url');
         return { corners, tile: Math.min(Math.hypot(a.x - b.x, a.y - b.y), Math.hypot(a.x - c.x, a.y - c.y)) };
       });
       const covered = p => page.evaluate(q => document.elementFromPoint(q.x, q.y)?.tagName, p);
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < count; i++) {
         await page.evaluate(n => { openPuzzle(n); game.speed = 0; }, i);
         const { corners, tile } = await layout();
         for (const c of corners) {

@@ -22,12 +22,16 @@ const signal=(x,y,direction,type='block',oneWay=true)=>{
   assert.fail('Signal state not reachable at '+x+','+y);
 };
 const loop=(x,side,a,b,type)=>{for(const y of [a+1,b-1]){signal(x,y,'south',type);signal(side,y,'north',type);}};
+const across=(y,side,a,b,type)=>{for(const x of [a+1,b-1]){signal(x,y,'east',type);signal(x,side,'west',type);}};
 const run=()=>{
   assert.ok(startPuzzleRun(),puzzleRouteError()||'Puzzle did not start');
   for(let i=0;puzzle.phase==='run';i++){stepPuzzle();if(i%20===0)assert.ok(trafficStateValid(game),'Trains must never share a block');}
   return puzzle.result;
 };
 const cross=()=>{draw([0,2],[0,4],[5,4],[5,10],[10,10],[10,12]);draw([10,2],[10,4],[5,4]);draw([0,12],[0,10],[5,10]);};
+const pass=()=>{draw([1,1],[5,1],[5,14],[9,14]);};
+const passLoop=y=>{draw([5,y],[6,y],[6,y+3],[5,y+3]);};
+const corners=()=>{draw([1,1],[4,1],[4,11],[1,11]);draw([9,2],[5,2],[5,13],[9,13]);draw([4,3],[5,3]);draw([4,10],[5,10]);};
 const solutions={
   see(){draw([1,1],[1,11],[9,11]);},
   signale(){signal(5,4,'south');signal(5,8,'south');signal(6,8,'north');},
@@ -37,6 +41,13 @@ const solutions={
   drei(){draw([5,6],[6,6],[6,10],[5,10]);loop(5,6,6,10,'path');},
   ecke(){draw([1,1],[1,8],[9,8],[9,13]);draw([3,8],[3,7],[7,7],[7,8]);for(const x of [4,6]){signal(x,8,'east');signal(x,7,'west');}},
   vier(){cross();draw([5,5],[6,5],[6,8],[5,8]);loop(5,6,5,8,'path');},
+  kurz(){draw([5,7],[4,7],[4,11],[5,11]);loop(5,4,7,11,'block');},
+  sammel(){draw([5,8],[6,8],[6,11],[5,11]);loop(5,6,8,11,'path');},
+  tausch(){draw([4,6],[3,6],[3,9],[4,9]);loop(4,3,6,9,'path');},
+  kreuz(){draw([2,6],[2,5],[5,5],[5,6]);draw([6,2],[7,2],[7,5],[6,5]);signal(4,6,'east','path');signal(3,5,'west','path');signal(6,4,'south','path');signal(7,3,'north','path');},
+  pass(){pass();for(const y of [2,10]){passLoop(y);signal(5,y+2,'south','path');signal(6,y+1,'north','path');}},
+  rund(){draw([1,1],[2,1],[2,12],[9,12]);draw([2,1],[8,1],[8,12]);for(const y of [6,11])signal(2,y,'south','path');for(const y of [2,7])signal(8,y,'north','path');},
+  finale(){corners();loop(4,5,3,10,'path');},
 };
 const failures={
   signale:[()=>{},()=>{signal(5,8,'south');signal(6,4,'north');}],
@@ -46,6 +57,13 @@ const failures={
   drei:[()=>{draw([5,6],[6,6],[6,10],[5,10]);loop(5,6,6,10,'block');}],
   ecke:[()=>{draw([1,1],[1,8],[9,8],[9,13]);}],
   vier:[()=>{cross();}],
+  kurz:[()=>{loop(5,6,3,6,'block');},()=>{draw([5,7],[4,7],[4,10],[5,10]);loop(5,4,7,10,'block');}],
+  sammel:[()=>{},()=>{signal(3,3,'east','path',false);signal(7,3,'east','path',false);signal(3,7,'east','path',false);},()=>{draw([5,8],[6,8],[6,11],[5,11]);loop(5,6,8,11,'block');}],
+  tausch:[()=>{},()=>{draw([4,6],[3,6],[3,9],[4,9]);loop(4,3,6,9,'block');}],
+  kreuz:[()=>{},()=>{draw([2,6],[2,5],[5,5],[5,6]);across(6,5,2,5,'path');},()=>{draw([2,6],[2,5],[5,5],[5,6]);across(6,5,2,5,'block');draw([6,2],[7,2],[7,5],[6,5]);loop(6,7,2,5,'block');}],
+  pass:[()=>{pass();},()=>{pass();passLoop(2);loop(5,6,2,5,'path');},()=>{pass();for(const y of [2,10]){passLoop(y);loop(5,6,y,y+3,'block');}}],
+  rund:[()=>{draw([1,1],[2,1],[2,12],[9,12]);draw([2,1],[8,1],[8,12]);},()=>{draw([1,1],[2,1],[2,12],[9,12]);draw([2,1],[8,1],[8,12]);for(const y of [6,11])signal(2,y,'south');for(const y of [2,7])signal(8,y,'north');}],
+  finale:[()=>{corners();},()=>{corners();loop(4,5,3,10,'block');}],
 };
 const only=process.argv[2];
 
@@ -54,7 +72,8 @@ game.cash=12345;game.towns[0].population+=7;
 saveGame(true);
 const plain=()=>JSON.stringify({...createSave(),savedAt:0}),world=plain();
 
-assert.equal(PUZZLES.length,8);assert.equal(new Set(PUZZLES.map(p=>p.id)).size,8);
+assert.equal(PUZZLES.length,15);assert.equal(new Set(PUZZLES.map(p=>p.id)).size,PUZZLES.length);
+assert.ok(PUZZLES.every(p=>solutions[p.id]));
 const report=[];
 for(const level of PUZZLES) {
   if(only&&only!==level.id)continue;
