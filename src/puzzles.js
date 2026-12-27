@@ -439,6 +439,7 @@ function openPuzzleLevel(level) {
 // Clears the stage for a puzzle or the editor.
 function parkFreeWorld() {
   exitCabView(); cancelConstruction();
+  ui.toast.classList.remove("show"); // messages from the free world do not belong here
   if (!puzzleActive()) {
     // Store the free world first, then park it. saveGame does nothing while a puzzle is active.
     if (!management.invalidSave) saveGame(true);
