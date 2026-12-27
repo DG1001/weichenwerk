@@ -3,6 +3,7 @@
 // number of loads without the trains blocking each other. The free world is parked while a puzzle runs
 // (puzzle.backup) and never overwritten by puzzle data.
 const puzzleKey = "libre-transport-puzzles-v1";
+const ownPuzzleId = /^(?:own|got)-[a-z0-9]{1,16}$/; // built in the editor or received by link
 const puzzleStep = 0.04;      // fixed simulation step in seconds: the same layout always gives the same result
 const puzzleJamSeconds = 6;   // no train moves at all: jam
 const puzzleStarveSeconds = 75; // one train stands still this long while others run
@@ -14,7 +15,7 @@ const puzzle = {
 
 // Terrain: . grass, f forest, , field, w water, I industry (with the industry of the nearest station), h house.
 // Stations: tiles[0] is the far end where trains stop, the last tile is where the track continues.
-// rails: given track as corner points; it cannot be removed.
+// rails: given track as corner points; it cannot be removed. Player-made puzzles (editor.js) use given: [[x, y, links]].
 // track/signals: budget. goal: loads every train has to deliver.
 // path: path signals are offered. stars: the second star needs at most this much track and this many signals, the
 // third at most this many seconds. tests/puzzles.cjs holds a three-star solution for every puzzle.
@@ -77,6 +78,9 @@ const PUZZLES = [
 
 function puzzleActive() { return puzzle.level !== null; }
 function puzzleEditing() { return puzzleActive() && puzzle.phase === "build"; }
+// The editor (editor.js) changes the level itself: terrain, stations and given track.
+function puzzleMaking() { return puzzleActive() && puzzle.phase === "edit"; }
+function puzzleDrawingTool() { return puzzleEditing() && ["rail", "bulldoze"].includes(game.tool) || puzzleMaking() && ["rail", "bulldoze", "terrain"].includes(game.tool); }
 function puzzleOwnTrack(tile) { return Boolean(tile && tile.build === "rail" && !puzzle.fixed.has(tileKey(tile.x, tile.y))); }
 
 function puzzleLink(a, b) {
@@ -111,7 +115,8 @@ function buildPuzzleWorld(level) {
   }));
   const industries = [];
   for (const tile of map.flat().filter((t) => t.build === "industry")) {
-    const near = [...stations].sort((a, b) => Math.hypot(a.x - tile.x, a.y - tile.y) - Math.hypot(b.x - tile.x, b.y - tile.y))[0];
+    // A puzzle under construction can have works before it has stations.
+    const near = [...stations].sort((a, b) => Math.hypot(a.x - tile.x, a.y - tile.y) - Math.hypot(b.x - tile.x, b.y - tile.y))[0] || { id: -1, name: "Werk", produces: [] };
     let industry = industries.find((item) => item.stationId === near.id);
     if (!industry) {
       industry = { id: industries.length, stationId: near.id, name: near.name, x: tile.x, y: tile.y, produces: near.produces[0] || "goods", accepts: [], output: 0, stock: 0 };
@@ -134,6 +139,7 @@ function buildPuzzleWorld(level) {
       if (i) puzzleLink(getTile(path[i - 1].x, path[i - 1].y), tile);
     });
   }
+  for (const [x, y, links] of level.given || []) { const tile = getTile(x, y); tile.build ||= "rail"; tile.links = links; }
   puzzle.fixed = new Set(map.flat().filter((t) => passable(t, "rail")).map((t) => tileKey(t.x, t.y)));
   mark3dDirty();
 }
@@ -158,7 +164,7 @@ function applyPuzzleLayout(layout) {
     if (!code) continue;
     const match = /^([bp])([12])([ensw])$/.exec(code), tile = getTile(x, y), axis = signalTrackDirection(tile);
     const direction = match && Object.keys(railDirections).find((name) => name[0] === match[3]);
-    if (!match || !axis || ![axis, railOpposites[axis]].includes(direction)) return fail();
+    if (!match || !axis || ![axis, railOpposites[axis]].includes(direction) || match[1] === "p" && !puzzle.level.path) return fail();
     tile.signal = { direction, oneWay: match[2] === "1", type: match[1] === "p" ? "path" : "block" };
   }
   countPuzzleParts();
@@ -207,7 +213,7 @@ function closedPlatform(tile) {
 // a deliberate choice. Going back shortens the line; it ends on the first existing track it meets.
 function tracePuzzle(tile) {
   if (!construction.start || !tile) return;
-  const erase = construction.kind === "bulldoze", path = construction.path;
+  const erase = construction.kind !== "rail", path = construction.path;
   if (!path.length) path.push({ ...construction.start });
   construction.end = { x: tile.x, y: tile.y }; construction.error = "";
   const at = (p) => getTile(p.x, p.y);
@@ -229,7 +235,7 @@ function tracePuzzle(tile) {
     path.push(next);
   }
   if (!erase) {
-    const fresh = path.filter((p) => !at(p).build).length, left = puzzle.level.track - puzzle.trackUsed;
+    const fresh = path.filter((p) => !at(p).build).length, left = puzzleMaking() ? Infinity : puzzle.level.track - puzzle.trackUsed;
     if (!constructionPointAllowed(at(path[0]), true, "rail")) construction.error = "Hier lässt sich kein Gleis bauen.";
     else if (path.length > 1 && closedPlatform(at(path[0]))) construction.error = "Der Bahnsteig lässt sich nur am offenen Ende anschließen.";
     else if (fresh > left) construction.error = `Dafür reichen die Gleise nicht: ${fresh} nötig, ${left} übrig.`;
@@ -239,6 +245,7 @@ function tracePuzzle(tile) {
 
 // Called when the finger or mouse button is lifted: puzzles build at once, undo replaces the confirmation.
 function finishPuzzleDrawing() {
+  if (puzzleMaking() && construction.kind !== "rail") return finishEditorStroke();
   const { kind, path, error } = construction;
   if (kind === "bulldoze") {
     const points = path.map((p) => ({ ...p }));
@@ -250,7 +257,7 @@ function finishPuzzleDrawing() {
   const allowed = constructionPointAllowed(getTile(path[0].x, path[0].y), true, "rail") && !closedPlatform(getTile(path[0].x, path[0].y));
   if (error && (!allowed || error.startsWith("Dafür"))) { cancelConstruction(); flash(error); return false; }
   construction.error = ""; construction.frozen = true;
-  const built = editPuzzle(() => confirmConstruction());
+  const built = puzzleMaking() ? confirmConstruction() && storeEditorTrack() : editPuzzle(() => confirmConstruction());
   if (!built) cancelConstruction(); else if (error) flash(error);
   return built;
 }
@@ -330,7 +337,7 @@ function placePuzzleTrains() {
 }
 
 function stopPuzzleRun() {
-  if (!puzzleActive() || puzzle.phase === "build") return false;
+  if (!puzzleActive() || puzzleEditing() || puzzleMaking()) return false;
   game.vehicles = [];
   Object.assign(puzzle, { phase: "build", trains: [], time: 0, rest: 0, result: null });
   mark3dDirty();
@@ -383,8 +390,8 @@ function puzzleStars(level, track, signals, time) {
 function finishPuzzle(won, reason = "") {
   puzzle.phase = won ? "won" : "failed";
   if (won) {
-    const time = Math.round(puzzle.time), stars = puzzleStars(puzzle.level, puzzle.trackUsed, puzzle.signalUsed, time);
-    puzzle.result = { won, stars, track: puzzle.trackUsed, signals: puzzle.signalUsed, time };
+    const time = Math.round(puzzle.time), proof = puzzle.level.mine && adoptAuthorRun(puzzle.trackUsed, puzzle.signalUsed, time), stars = puzzleStars(puzzle.level, puzzle.trackUsed, puzzle.signalUsed, time);
+    puzzle.result = { won, stars, track: puzzle.trackUsed, signals: puzzle.signalUsed, time, proof };
     storePuzzleResult(puzzle.result);
   } else {
     const waiting = puzzle.trains.filter((train) => train.idle > puzzleJamSeconds).map((train) => {
@@ -401,7 +408,7 @@ function puzzleProgress() {
   if (puzzle.progress) return puzzle.progress;
   puzzle.progress = { solved: {}, layouts: {} };
   try {
-    const saved = JSON.parse(localStorage.getItem(puzzleKey) || "null"), ids = new Set(PUZZLES.map((level) => level.id));
+    const saved = JSON.parse(localStorage.getItem(puzzleKey) || "null"), ids = { has: (id) => PUZZLES.some((level) => level.id === id) || ownPuzzleId.test(id) };
     const count = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
     for (const [id, best] of Object.entries(saved?.solved || {})) if (ids.has(id) && best && count(best.stars, 3) && best.stars > 0 && count(best.track, 999) && count(best.time, 99999)) puzzle.progress.solved[id] = { stars: best.stars, track: best.track, time: best.time };
     for (const [id, layout] of Object.entries(saved?.layouts || {})) if (ids.has(id) && Array.isArray(layout)) puzzle.progress.layouts[id] = layout;
@@ -418,9 +425,19 @@ function storePuzzleLayout() { puzzleProgress().layouts[puzzle.level.id] = puzzl
 const puzzleColors = ["#b8392f", "#2864b4", "#9a5f00", "#7a3fa0"];
 const puzzleUi = { labels: [], key: "", showText: true, free: null };
 
-function openPuzzle(index) {
-  const level = PUZZLES[index];
-  if (!level) return false;
+function openPuzzle(index) { return Boolean(PUZZLES[index]) && openPuzzleLevel(PUZZLES[index]); }
+
+function openPuzzleLevel(level) {
+  parkFreeWorld();
+  Object.assign(game, { tool: level.track ? "rail" : "signal" });
+  Object.assign(puzzle, { level, phase: "build" });
+  if (!applyPuzzleLayout(puzzleProgress().layouts[level.id] || [])) flash("Der gespeicherte Bau passt nicht mehr, das Rätsel beginnt neu.");
+  showPuzzle();
+  return true;
+}
+
+// Clears the stage for a puzzle or the editor.
+function parkFreeWorld() {
   exitCabView(); cancelConstruction();
   if (!puzzleActive()) {
     // Store the free world first, then park it. saveGame does nothing while a puzzle is active.
@@ -428,15 +445,16 @@ function openPuzzle(index) {
     puzzle.backup = { game: { ...game }, width: config.width, height: config.height, orbit: { ...three.orbit } };
   }
   for (const vehicle of game.vehicles) invalidateVehicleMesh(vehicle);
-  Object.assign(game, { cash: 1e9, loan: 0, speed: 2, selected: null, hover: null, log: [], stats: null, tasks: null, tool: level.track ? "rail" : "signal", showBlocks: true });
-  Object.assign(puzzle, { level, phase: "build", undo: [], trains: [], time: 0, rest: 0, result: null, signalType: "block", hintShown: false });
+  Object.assign(game, { cash: 1e9, loan: 0, speed: 2, selected: null, hover: null, log: [], stats: null, tasks: null, showBlocks: true });
+  Object.assign(puzzle, { undo: [], trains: [], time: 0, rest: 0, result: null, signalType: "block", hintShown: false });
   mapCoordinates.last = null; mapCoordinates.target = null; three.inertia = null;
-  if (!applyPuzzleLayout(puzzleProgress().layouts[level.id] || [])) flash("Der gespeicherte Bau passt nicht mehr, das Rätsel beginnt neu.");
+}
+
+function showPuzzle() {
   puzzleUi.showText = true;
   document.body.dataset.mode = "puzzle";
   lastFrame = performance.now();
   buildPuzzleLabels(); renderPuzzleUi(); fitPuzzleCamera();
-  return true;
 }
 
 function leavePuzzle() {
@@ -555,25 +573,28 @@ function renderPuzzleUi() {
   const node = (id) => document.getElementById(id), active = puzzleActive();
   for (const id of ["puzzleHead", "puzzleBar", "puzzleLabels"]) node(id).hidden = !active;
   if (!active) { puzzleUi.key = ""; return; }
-  const { level, phase, result } = puzzle, index = PUZZLES.indexOf(level), build = phase === "build";
+  const { level, phase, result } = puzzle, index = PUZZLES.indexOf(level), build = phase === "build", making = phase === "edit";
   const left = construction.start && construction.kind === "rail" ? construction.path.filter((p) => !getTile(p.x, p.y).build).length : 0;
   const states = puzzle.trains.map((train) => [train.delivered, puzzleTrainState(train)]);
-  const key = JSON.stringify([level.id, phase, puzzle.trackUsed, puzzle.signalUsed, left, states, Math.floor(puzzle.time), game.tool, game.speed, game.showBlocks, puzzle.signalType, puzzle.undo.length, puzzle.hintShown, puzzleUi.showText, result]);
+  const key = JSON.stringify([level.id, phase, puzzle.trackUsed, puzzle.signalUsed, left, states, Math.floor(puzzle.time), game.tool, game.speed, game.showBlocks, puzzle.signalType, puzzle.undo.length, puzzle.hintShown, puzzleUi.showText, result, making && editorUiKey()]);
   if (key === puzzleUi.key) return;
   puzzleUi.key = key;
-  setText(node("puzzleName"), `${index + 1}. ${level.title}`);
-  setText(node("puzzleGoal"), `${level.trains.length === 1 ? "Der Zug liefert" : "Jeder Zug liefert"} ${level.goal}x`);
-  node("puzzleText").hidden = !build || !puzzleUi.showText && !puzzle.hintShown;
-  setText(node("puzzleText"), puzzle.hintShown ? `Tipp: ${level.hint}` : level.text);
+  renderEditorUi(making);
+  setText(node("puzzleName"), index < 0 ? level.title : `${index + 1}. ${level.title}`);
+  setText(node("puzzleGoal"), making ? "Editor" : `${level.trains.length === 1 ? "Der Zug liefert" : "Jeder Zug liefert"} ${level.goal}x`);
+  node("puzzleText").hidden = !build && !making || !puzzleUi.showText && !puzzle.hintShown;
+  setText(node("puzzleText"), puzzle.hintShown ? `Tipp: ${level.hint}` : making ? editorHelp : level.text || "Bringe alle Züge ans Ziel, ohne dass sie sich blockieren.");
   node("puzzleHint").setAttribute("aria-pressed", String(puzzle.hintShown));
-  node("puzzleHint").hidden = !build;
+  node("puzzleHint").hidden = !build || !level.hint || Boolean(level.mine);
+  node("puzzleEdit").hidden = !build || !level.mine;
+  node("puzzleBlocks").hidden = making;
   node("puzzleBlocks").setAttribute("aria-pressed", String(game.showBlocks));
-  node("puzzleMeter").hidden = !build; node("puzzleTrains").hidden = build;
-  setText(node("puzzleTrack"), `Gleise ${puzzle.trackUsed + left}/${level.track}${level.track ? ` (\u2605${level.stars.track})` : ""}`);
+  node("puzzleMeter").hidden = !build; node("puzzleTrains").hidden = build || making;
+  setText(node("puzzleTrack"), `Gleise ${puzzle.trackUsed + left}/${level.track}${level.track && level.stars.time ? ` (\u2605${level.stars.track})` : ""}`);
   node("puzzleTrack").classList.toggle("over", puzzle.trackUsed + left > level.track);
-  setText(node("puzzleSignals"), `Signale ${puzzle.signalUsed}/${level.signals}${level.signals ? ` (\u2605${level.stars.signals})` : ""}`);
+  setText(node("puzzleSignals"), `Signale ${puzzle.signalUsed}/${level.signals}${level.signals && level.stars.time ? ` (\u2605${level.stars.signals})` : ""}`);
   setText(node("puzzleBest"), puzzleProgress().solved[level.id] ? starText(puzzleProgress().solved[level.id].stars) : "");
-  if (!build) node("puzzleTrains").replaceChildren(...puzzle.trains.map((train, i) => {
+  if (!build && !making) node("puzzleTrains").replaceChildren(...puzzle.trains.map((train, i) => {
     const chip = document.createElement("span"), number = document.createElement("b"), text = document.createElement("span");
     number.textContent = String(i + 1); number.style.background = puzzleColors[i];
     text.textContent = `${Math.min(train.delivered, level.goal)}/${level.goal} ${states[i][1]}`;
@@ -599,8 +620,10 @@ function renderPuzzleUi() {
       `${result.track <= level.stars.track && result.signals <= level.stars.signals ? "\u2605" : "\u2606"} Sparsam: ${result.track} Gleise, ${result.signals} Signale (Ziel ${level.stars.track} und ${level.stars.signals})`,
       `${result.time <= level.stars.time ? "\u2605" : "\u2606"} Schnell: ${puzzleClock(result.time)} (Ziel ${puzzleClock(level.stars.time)})`,
     ];
+    if (result.proof) lines.push("Dein bester Bau ist jetzt das Ziel für die Sterne. Du kannst das Rätsel teilen.");
     node("puzzleResultText").replaceChildren(...lines.map((line) => { const row = document.createElement("span"); row.textContent = line; return row; }));
-    node("puzzleNext").hidden = !result.won || index + 1 >= PUZZLES.length;
+    node("puzzleNext").hidden = !result.won || index < 0 || index + 1 >= PUZZLES.length;
+    node("puzzleShare").hidden = !result.won || index >= 0;
   }
 }
 
@@ -608,20 +631,26 @@ function renderPuzzleUi() {
 function updatePuzzleUi() { renderPuzzleUi(); updatePuzzleLabels(); }
 
 function renderPuzzleDialog() {
-  const solved = puzzleProgress().solved, total = Object.values(solved).reduce((sum, best) => sum + best.stars, 0);
+  const solved = puzzleProgress().solved, total = PUZZLES.reduce((sum, level) => sum + (solved[level.id]?.stars || 0), 0);
   setText(document.getElementById("puzzleTotal"), `${total} von ${PUZZLES.length * 3} Sternen`);
   document.getElementById("puzzleLeave").hidden = !puzzleActive();
+  renderOwnPuzzles();
   document.getElementById("puzzleList").replaceChildren(...PUZZLES.map((level, i) => {
-    const item = document.createElement("li"), button = document.createElement("button"), title = document.createElement("strong"), stars = document.createElement("span"), info = document.createElement("small");
-    const best = solved[level.id];
-    title.textContent = `${i + 1}. ${level.title}`;
-    stars.className = "puzzle-stars"; stars.textContent = starText(best?.stars || 0); stars.setAttribute("aria-label", `${best?.stars || 0} von 3 Sternen`);
-    info.textContent = `${level.trains.length} ${level.trains.length === 1 ? "Zug" : "Züge"} | ${level.track ? `${level.track} Gleise` : "Gleis liegt schon"} | ${level.signals ? `${level.signals} Signale` : "ohne Signale"}`;
-    button.type = "button"; button.className = puzzle.level === level ? "current" : ""; button.append(title, stars, info);
-    button.addEventListener("click", () => { document.getElementById("puzzleDialog").close(); openPuzzle(i); });
-    item.append(button);
+    const item = document.createElement("li");
+    item.append(puzzleListButton(level, `${i + 1}. ${level.title}`, () => openPuzzle(i)));
     return item;
   }));
+}
+
+function puzzleListButton(level, name, open, note = "") {
+  const button = document.createElement("button"), title = document.createElement("strong"), stars = document.createElement("span"), info = document.createElement("small");
+  const best = puzzleProgress().solved[level.id];
+  title.textContent = name;
+  stars.className = "puzzle-stars"; stars.textContent = starText(best?.stars || 0); stars.setAttribute("aria-label", `${best?.stars || 0} von 3 Sternen`);
+  info.textContent = `${note}${level.trains.length} ${level.trains.length === 1 ? "Zug" : "Züge"} | ${level.track ? `${level.track} Gleise` : "Gleis liegt schon"} | ${level.signals ? `${level.signals} Signale` : "ohne Signale"}`;
+  button.type = "button"; button.className = puzzle.level?.id === level.id ? "current" : ""; button.append(title, stars, info);
+  button.addEventListener("click", () => { document.getElementById("puzzleDialog").close(); open(); });
+  return button;
 }
 
 function storePuzzleResult({ stars, track, time }) {
@@ -634,7 +663,7 @@ function storePuzzleResult({ stars, track, time }) {
 function initPuzzles() {
   const node = (id) => document.getElementById(id), dialog = node("puzzleDialog");
   const on = (id, action) => node(id).addEventListener("click", () => { action(); renderPuzzleUi(); });
-  const open = () => { renderPuzzleDialog(); dialog.showModal(); };
+  const open = () => { cancelConstruction(); renderPuzzleDialog(); dialog.showModal(); };
   on("puzzleButton", open); on("puzzleMenu", open);
   on("closePuzzles", () => dialog.close());
   on("puzzleLeave", () => { dialog.close(); leavePuzzle(); });
@@ -644,6 +673,8 @@ function initPuzzles() {
   on("puzzleFit", fitPuzzleCamera);
   on("puzzleUndo", undoPuzzle);
   on("puzzleClear", () => { if (clearPuzzle()) flash("Alles entfernt. Rückgängig holt es zurück."); });
+  on("puzzleEdit", () => openEditor(puzzle.level.id));
+  on("puzzleShare", () => sharePuzzle(puzzle.level));
   on("puzzleStart", () => { puzzleUi.showText = false; startPuzzleRun(); });
   on("puzzleStop", stopPuzzleRun);
   on("puzzleRebuild", () => { stopPuzzleRun(); renderPuzzleUi(); fitPuzzleCamera(); });

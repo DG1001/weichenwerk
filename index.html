@@ -233,10 +233,13 @@
           <button id="puzzleMenu" type="button" title="Rätselliste" aria-label="Rätselliste">&#9776;</button>
           <button id="puzzleTitle" type="button" title="Aufgabe ein- oder ausblenden"><strong id="puzzleName"></strong><span id="puzzleGoal"></span></button>
           <button id="puzzleHint" type="button" aria-pressed="false">Tipp</button>
+          <button id="puzzleEdit" type="button" title="Zurück in den Editor" hidden>Editor</button>
+          <button id="editorSettings" type="button" title="Titel, Größe, Züge und Budget" hidden>Vorgaben</button>
           <button id="puzzleBlocks" type="button" title="Signalblöcke einfärben" aria-label="Signalblöcke einfärben" aria-pressed="true">#</button>
           <button id="puzzleFit" type="button" title="Gesamte Karte" aria-label="Gesamte Karte">&#x26F6;</button>
         </div>
         <div id="puzzleMeter" class="puzzle-meter"><span id="puzzleTrack"></span><span id="puzzleSignals"></span><span id="puzzleBest" class="puzzle-stars"></span></div>
+        <div id="editorMeter" class="puzzle-meter" hidden></div>
         <div id="puzzleTrains" class="puzzle-trains" hidden></div>
         <p id="puzzleText"></p>
       </section>
@@ -250,6 +253,15 @@
           <button id="puzzleClear" type="button" title="Alles entfernen"><span class="glyph" aria-hidden="true">&#8634;</span>Leeren</button>
           <button id="puzzleStart" type="button" class="primary"><span class="glyph" aria-hidden="true">&#9654;</span>Start</button>
         </div>
+        <div id="editorBrushes" class="puzzle-types editor-brushes" role="group" aria-label="Gelände" hidden><button type="button" data-brush=".">Wiese</button><button type="button" data-brush="f">Wald</button><button type="button" data-brush=",">Feld</button><button type="button" data-brush="w">Wasser</button><button type="button" data-brush="h">Haus</button><button type="button" data-brush="I">Werk</button></div>
+        <div id="editorBuild" class="puzzle-buttons" hidden>
+          <button type="button" data-editor-tool="terrain"><span class="glyph" aria-hidden="true">&#9698;</span>Gelände</button>
+          <button type="button" data-editor-tool="station"><span class="icon station" aria-hidden="true"></span>Bahnhof</button>
+          <button type="button" data-editor-tool="rail"><span class="icon rail" aria-hidden="true"></span>Gleis</button>
+          <button type="button" data-editor-tool="bulldoze"><span class="icon bulldoze" aria-hidden="true"></span>Weg</button>
+          <button id="editorUndo" type="button" title="Rückgängig" aria-label="Rückgängig"><span class="glyph" aria-hidden="true">&#8630;</span>Zurück</button>
+          <button id="editorTest" type="button" class="primary"><span class="glyph" aria-hidden="true">&#9654;</span>Testen</button>
+        </div>
         <div id="puzzleRun" class="puzzle-buttons" hidden>
           <button id="puzzleStop" type="button"><span class="glyph" aria-hidden="true">&#9632;</span>Stopp</button>
           <button type="button" data-puzzle-speed="1">1x</button><button type="button" data-puzzle-speed="2">2x</button><button type="button" data-puzzle-speed="4">4x</button>
@@ -257,7 +269,7 @@
         </div>
         <div id="puzzleResult" class="puzzle-result" role="status" hidden>
           <strong id="puzzleResultTitle"></strong><div id="puzzleResultText"></div>
-          <div class="puzzle-buttons"><button id="puzzleRebuild" type="button">Umbauen</button><button id="puzzleNext" type="button" class="primary">Nächstes Rätsel</button></div>
+          <div class="puzzle-buttons"><button id="puzzleRebuild" type="button">Umbauen</button><button id="puzzleNext" type="button" class="primary">Nächstes Rätsel</button><button id="puzzleShare" type="button" class="primary" hidden>Teilen</button></div>
         </div>
       </section>
     </main>
@@ -301,8 +313,44 @@
       <div class="dialog-head"><h2 id="puzzleDialogTitle">Rätsel</h2><button id="closePuzzles" type="button" aria-label="Schließen" title="Schließen">&#215;</button></div>
       <p>Bringe die Fracht mit mehreren Zügen ans Ziel, mit knappem Gleis und wenigen Signalen, ohne dass sich die Züge blockieren. <output id="puzzleTotal"></output></p>
       <ol id="puzzleList" class="puzzle-list"></ol>
-      <button id="puzzleLeave" type="button" hidden>Zurück zur freien Welt</button>
+      <h3>Eigene und geteilte Rätsel</h3>
+      <p>Baue eigene Rätsel und verschicke sie als Link. Der Link enthält das ganze Rätsel, es wird nichts hochgeladen.</p>
+      <ul id="ownPuzzleList" class="puzzle-list"></ul>
+      <button id="newPuzzle" class="wide-button primary" type="button">Neues Rätsel bauen</button>
+      <form id="importForm" class="link-row">
+        <input id="importLink" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Rätsel-Link einfügen" aria-label="Rätsel-Link einfügen">
+        <button type="submit">Öffnen</button>
+        <output id="importStatus" aria-live="polite"></output>
+      </form>
+      <button id="puzzleLeave" class="wide-button" type="button" hidden>Zurück zur freien Welt</button>
       <a class="help-inline" href="help.html#raetsel" target="_blank" rel="noopener">Hilfe zu den Rätseln</a>
+    </dialog>
+    <dialog id="editorDialog" aria-labelledby="editorDialogTitle">
+      <div class="dialog-head"><h2 id="editorDialogTitle">Vorgaben</h2><button id="closeEditor" type="button" aria-label="Schließen" title="Schließen">&#215;</button></div>
+      <div class="editor-form">
+        <label for="editorTitle">Titel</label><input id="editorTitle" type="text" maxlength="40" autocomplete="off">
+        <label for="editorText">Aufgabe (optional)</label><textarea id="editorText" rows="2" maxlength="240"></textarea>
+        <label for="editorHint">Tipp (optional)</label><textarea id="editorHint" rows="2" maxlength="240"></textarea>
+        <h3>Karte</h3>
+        <div class="editor-pair"><label>Breite<select id="editorWidth"></select></label><label>Höhe<select id="editorHeight"></select></label></div>
+        <h3>Bahnhöfe</h3>
+        <div id="editorStations" class="editor-stations"></div>
+        <h3>Züge: von, nach, Fracht, Länge</h3>
+        <ol id="editorTrains" class="editor-trains"></ol>
+        <button id="editorAddTrain" class="wide-button" type="button">Zug hinzufügen</button>
+        <h3>Budget und Ziel</h3>
+        <div class="editor-pair"><label>Gleise<input id="editorTrack" type="number" inputmode="numeric" min="0" max="99"></label><label>Signale<input id="editorSignals" type="number" inputmode="numeric" min="0" max="30"></label><label>Ladungen je Zug<input id="editorGoal" type="number" inputmode="numeric" min="1" max="5"></label></div>
+        <label class="editor-check"><input id="editorPath" type="checkbox"> Pfadsignale erlauben</label>
+      </div>
+      <output id="editorError" class="editor-error" aria-live="polite"></output>
+      <button id="editorDone" class="wide-button primary" type="button">Fertig</button>
+    </dialog>
+    <dialog id="shareDialog" aria-labelledby="shareTitle">
+      <div class="dialog-head"><h2 id="shareTitle">Rätsel teilen</h2><button id="closeShare" type="button" aria-label="Schließen" title="Schließen">&#215;</button></div>
+      <p>Wer den Link öffnet, kann dein Rätsel sofort spielen. Deine Lösung steht nicht darin, nur ihre Gleise, Signale und Zeit als Ziel.</p>
+      <div class="link-row"><input id="shareLink" type="text" readonly aria-label="Rätsel-Link"><button id="shareCopy" type="button">Kopieren</button></div>
+      <button id="shareSend" class="wide-button primary" type="button" hidden>Senden an ...</button>
+      <output id="shareStatus" aria-live="polite"></output>
     </dialog>
     <dialog id="townDialog" aria-labelledby="townListTitle">
       <div class="dialog-head"><h2 id="townListTitle">Städte</h2><button id="closeTowns" aria-label="Schließen" title="Schließen">&#215;</button></div>
@@ -322,5 +370,6 @@
     <script src="src/management.js"></script>
     <script src="src/tasks.js"></script>
     <script src="src/puzzles.js"></script>
+    <script src="src/editor.js"></script>
   </body>
 </html>

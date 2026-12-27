@@ -786,7 +786,41 @@ dialog::backdrop { background: #172d3866; }
 .puzzle-list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
 .puzzle-list button.current { border-color: var(--accent); background: #eaf3ec; }
 .puzzle-list small { grid-column: 1 / -1; color: var(--muted); }
-#puzzleLeave { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+.wide-button { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.wide-button.primary { border-color: #183f31; background: #245846; color: #fff; font-weight: 700; }
+.wide-button:disabled { opacity: 0.5; cursor: default; }
+#puzzleLeave { margin-top: 12px; }
+#puzzleDialog h3 { margin: 18px 0 0; font-size: 16px; }
+.puzzle-actions { display: flex; gap: 6px; margin-top: 4px; }
+.puzzle-actions button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #f7f8f3; color: var(--ink); font-size: 13px; cursor: pointer; }
+.link-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin: 8px 0; }
+.link-row input, .link-row button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.link-row input { min-width: 0; padding: 0 10px; font-size: 16px; }
+.link-row button { padding: 0 14px; cursor: pointer; }
+.link-row output { grid-column: 1 / -1; color: var(--danger); font-size: 14px; }
+
+/* Puzzle editor: settings and share dialogs. */
+#editorDialog, #shareDialog { width: 460px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+#shareDialog p { margin: 10px 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+#shareStatus { display: block; min-height: 20px; margin-top: 8px; font-size: 14px; }
+.editor-form { display: grid; gap: 6px; margin-top: 10px; font-size: 14px; }
+.editor-form h3 { margin: 12px 0 0; font-size: 15px; }
+.editor-form :is(input[type="text"], input[type="number"], textarea, select) { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.editor-form textarea { resize: vertical; }
+.editor-pair { display: flex; align-items: end; gap: 8px; }
+.editor-pair label { flex: 1; min-width: 0; }
+.editor-stations { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.editor-trains { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.editor-trains li { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.editor-trains b { display: grid; place-items: center; grid-row: span 2; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 13px; }
+.editor-trains li select:nth-of-type(3) { grid-column: 2; grid-row: 2; }
+.editor-trains li select:nth-of-type(4) { grid-column: 3; grid-row: 2; }
+.editor-trains li button { grid-column: 4; grid-row: 1 / span 2; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 20px; cursor: pointer; }
+.editor-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.editor-check input { width: 20px; height: 20px; }
+.editor-error { display: block; min-height: 20px; margin: 6px 0; color: var(--danger); font-size: 14px; }
+.puzzle-types.editor-brushes { gap: 4px; }
+.editor-brushes button { min-width: 0; padding: 0 2px; font-size: 13px; }
 
 body[data-mode="puzzle"] { overflow: hidden; overscroll-behavior: none; }
 body[data-mode="puzzle"] :is(.topbar, .tools, .inspector, .camera-tools, .task-card, .build-preview) { display: none !important; }
@@ -846,6 +880,8 @@ body[data-mode="puzzle"] .toast.show { transform: translate(-50%, 0); }
   .puzzle-buttons { flex-wrap: wrap; }
   .puzzle-buttons > button { flex: 1 0 calc(50% - 3px); }
   .puzzle-types { flex-direction: column; }
+  .puzzle-types.editor-brushes { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .puzzle-types.editor-brushes[hidden] { display: none; }
   body[data-mode="puzzle"] .toast { bottom: 12px; }
 }
 

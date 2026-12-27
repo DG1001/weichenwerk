@@ -1604,7 +1604,7 @@ function onCanvasClick(event) {
   const tile = getTile(point.x, point.y);
   if (!tile) return;
   mapCoordinates.last={x:tile.x,y:tile.y};mapCoordinates.target=null;
-  if(typeof puzzleActive==="function"&&puzzleActive()){if(puzzleEditing()&&game.tool==="signal")cyclePuzzleSignal(puzzleSignalTile(tile,event));return;}
+  if(typeof puzzleActive==="function"&&puzzleActive()){if(puzzleEditing()&&game.tool==="signal")cyclePuzzleSignal(puzzleSignalTile(tile,event));else if(puzzleMaking()&&game.tool==="station")placeEditorStation(tile);return;}
   if (["rail","road"].includes(game.tool)) return;
   if (game.tool === "station" && tile.station!==null){cancelConstruction();selectStation(game.stations[tile.station]);}
   else if (["station","signal","bulldoze"].includes(game.tool))previewMapAction(tile,game.tool);
@@ -1626,7 +1626,7 @@ function vehicleAt(x, y) {
 
 // Tools that draw along the map with one finger or the left mouse button.
 function drawingTool() {
-  if(typeof puzzleActive==="function"&&puzzleActive())return puzzleEditing()&&["rail","bulldoze"].includes(game.tool);
+  if(typeof puzzleActive==="function"&&puzzleActive())return puzzleDrawingTool();
   return ["rail","road"].includes(game.tool);
 }
 

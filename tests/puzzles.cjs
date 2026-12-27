@@ -9,8 +9,8 @@ const assert = require('node:assert/strict');
 const nodes = new Map(), storage = new Map();
 const element = () => ({ value: 'avoid', checked: true, hidden: false, textContent: '', dataset: {}, style: {}, offsetWidth: 0, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, replaceChildren(...c) { this.children = c; }, append() {}, addEventListener() {}, showModal() {}, close() {}, getBoundingClientRect: () => ({ width: 390, height: 800 }) });
 const get = id => { id = String(id).replace(/^#/, ''); if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); };
-const source = ['vendor/pathfinding-0.4.18.min', 'vendor/simplex-noise-4.0.3.min', 'landscape', 'towns', 'railway', 'construction', 'physics', 'game', 'management', 'tasks', 'puzzles']
-  .map(n => readFileSync(join(__dirname, '../src/' + n + '.js'), 'utf8').replace(/\ninit(?:Management|Tasks|Puzzles)?\(\);\s*$/, '')).join('\n');
+const source = ['vendor/pathfinding-0.4.18.min', 'vendor/simplex-noise-4.0.3.min', 'landscape', 'towns', 'railway', 'construction', 'physics', 'game', 'management', 'tasks', 'puzzles', 'editor']
+  .map(n => readFileSync(join(__dirname, '../src/' + n + '.js'), 'utf8').replace(/\ninit(?:Management|Tasks|Puzzles|Editor)?\(\);\s*$/, '')).join('\n');
 
 runInNewContext(source + `
 const open=id=>{puzzleProgress().layouts={};assert.ok(openPuzzle(PUZZLES.findIndex(p=>p.id===id)));};
