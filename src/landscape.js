@@ -1,4 +1,4 @@
-const landscapeStyles = {mixed:"Binnenland",lakes:"Seenplatte",coast:"Kuestenland",river:"Flussland"};
+const landscapeStyles = {mixed:"Binnenland",lakes:"Seenplatte",coast:"Küstenland",river:"Flussland"};
 const landscapePalette = {
   grass:["#80b56c","#89bd72","#91c278","#78ac65"],
   forest:["#508950","#5a9655","#64a05b","#477f4a"],
@@ -143,7 +143,7 @@ function populateLandscape(map,towns,industries,settings,oldWidth=0,oldHeight=0)
     if(towns.length<townTarget) {
       const p=choose(towns.length,"town");
       if(p) {
-        const names=["Nordhafen","Gruenau","Suedmarkt","Lindenau","Seeburg","Wiesenfeld","Eichenrode","Falkenau"];
+        const names=["Nordhafen","Grünau","Südmarkt","Lindenau","Seeburg","Wiesenfeld","Eichenrode","Falkenau"];
         const id=towns.length,name=names[id%names.length]+(id>=names.length?` ${Math.floor(id/names.length)+1}`:"");
         const town={id,name,x:p.x,y:p.y,population:75+Math.floor(chance(p.x,p.y,50)*90),accepts:"passengers",produces:"passengers"};
         towns.push(town);used.push(town);
@@ -171,7 +171,7 @@ function generateLandscape(width,height,settings) {
     const world={map,towns,industries,landscape:effective};
     if(landscapePlayable(world))return world;
   }
-  throw new Error("Keine gut bebaubare Welt gefunden. Bitte einen anderen Seed waehlen.");
+  throw new Error("Keine gut bebaubare Welt gefunden. Bitte einen anderen Seed wählen.");
 }
 
 function landscapePlayable(world) {

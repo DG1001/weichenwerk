@@ -193,8 +193,8 @@ function makeMap(settings=null) {
   }
 
   addTown("Nordhafen", 6, 5, 88);
-  addTown("Gruenau", 24, 7, 72);
-  addTown("Suedmarkt", 12, 19, 104);
+  addTown("Grünau", 24, 7, 72);
+  addTown("Südmarkt", 12, 19, 104);
   addIndustry("Kohlewerk", 28, 18, "coal", [], 90);
   addIndustry("Farm", 4, 18, "grain", [], 68);
   addIndustry("Fabrik", 20, 14, "goods", ["coal", "grain"], 80);
@@ -247,7 +247,7 @@ function addIndustry(name, x, y, produces, accepts, output) {
 
 function canAfford(amount) {
   if (game.cash >= amount) return true;
-  flash(`Nicht genug Geld: ${money(amount)} benoetigt.`);
+  flash(`Nicht genug Geld: ${money(amount)} benötigt.`);
   return false;
 }
 
@@ -290,7 +290,7 @@ function buildRail(tile) {
     return;
   }
   if (tile.build === "rail") return;
-  if (!railEditSafe(tile, { build: "rail" })) { flash("Bau wuerde zwei belegte Signalbloecke verbinden."); return; }
+  if (!railEditSafe(tile, { build: "rail" })) { flash("Bau würde zwei belegte Signalblöcke verbinden."); return; }
   if (!spend(config.costs.rail)) return;
   tile.build = "rail";
   mark3dDirty();
@@ -299,7 +299,7 @@ function buildRail(tile) {
 
 function buildRoad(tile) {
   if (!tile || tile.terrain === "water" || tile.station !== null || (tile.build && tile.build !== "road")) {
-    flash("Dort kann keine Strasse gebaut werden.");
+    flash("Dort kann keine Straße gebaut werden.");
     return;
   }
   if (tile.build === "road") return;
@@ -322,11 +322,11 @@ function buildStation(tile) {
     return;
   }
   const adjacent=new Set(Object.values(railDirections).map(d=>getTile(tile.x+d.x,tile.y+d.y)?.station).filter(id=>id!==null&&id!==undefined));
-  if(adjacent.size>1) {flash("Zwei Stationen koennen hier nicht verbunden werden.");return;}
+  if(adjacent.size>1) {flash("Zwei Stationen können hier nicht verbunden werden.");return;}
   if(adjacent.size===1) {
     const station=game.stations[[...adjacent][0]],tiles=[...stationTiles(station),{x:tile.x,y:tile.y}];
     if(station.kind!==kind || tiles.length>8 || !(tiles.every(p=>p.x===tiles[0].x)||tiles.every(p=>p.y===tiles[0].y))) {
-      flash("Bahnsteige muessen gerade bleiben und duerfen hoechstens 8 Felder lang sein.");return;
+      flash("Bahnsteige müssen gerade bleiben und dürfen höchstens 8 Felder lang sein.");return;
     }
     if(game.vehicles.some(v=>trainFootprint(v).some(p=>p.x===tile.x&&p.y===tile.y))) {flash("Das Feld ist durch ein Fahrzeug belegt.");return;}
     if(!railEditSafe(tile,{build:kind==="rail"?"stationRail":"stationRoad",station:station.id})) {flash("Das Feld ist reserviert.");return;}
@@ -335,7 +335,7 @@ function buildStation(tile) {
     refreshStationSources(station);mark3dDirty();selectStation(station);return;
   }
   if (!railEditSafe(tile, { build: kind === "rail" ? "stationRail" : "stationRoad", station: game.stations.length })) {
-    flash("Bau wuerde belegte Signalbloecke verbinden."); return;
+    flash("Bau würde belegte Signalblöcke verbinden."); return;
   }
   if (!spend(config.costs.station)) return;
   const demand = nearbyDemand(tile);
@@ -356,7 +356,7 @@ function buildStation(tile) {
   tile.station = station.id;
   tile.build = kind === "rail" ? "stationRail" : "stationRoad";
   mark3dDirty();
-  log(`${station.name} eroeffnet.`);
+  log(`${station.name} eröffnet.`);
   selectStation(station);
 }
 
@@ -364,11 +364,11 @@ function bulldoze(tile) {
   if(tile?.bridge){bulldozeBridge(tile);return;}
   if (!tile || tile.terrain === "water") return;
   if (!tile.build && tile.station === null) {
-    flash("Hier gibt es nichts abzureissen.");
+    flash("Hier gibt es nichts abzureißen.");
     return;
   }
   if (tile.build === "house" || tile.build === "industry") {
-    flash("Stadt- und Industriefelder sind geschuetzt.");
+    flash("Stadt- und Industriefelder sind geschützt.");
     return;
   }
   if (tile.station !== null && game.vehicles.some((v) => v.from === tile.station || v.to === tile.station)) {
@@ -376,7 +376,7 @@ function bulldoze(tile) {
     return;
   }
   if(tile.station!==null&&stationTiles(game.stations[tile.station]).length===1&&Object.values(game.stations[tile.station].returnedCargo||{}).some(n=>n>0)) {
-    flash("An diesem Bahnhof lagern noch Rueckgaben. Abriss ist erst nach deren Abtransport moeglich.");return;
+    flash("An diesem Bahnhof lagern noch Rückgaben. Abriss ist erst nach deren Abtransport möglich.");return;
   }
   if (game.vehicles.some((v) => Array.from({ length: vehicleCarCount(v) }, (_, i) => sampleVehiclePath(v, i * 0.58).tile)
     .some((point) => Math.abs(point.x - tile.x) < 0.6 && Math.abs(point.y - tile.y) < 0.6))) {
@@ -384,7 +384,7 @@ function bulldoze(tile) {
     return;
   }
   if (!railEditSafe(tile, tile.signal ? { signal: null } : { build: null, station: null })) {
-    flash("Abriss wuerde belegte Signalbloecke verbinden."); return;
+    flash("Abriss würde belegte Signalblöcke verbinden."); return;
   }
   if (!spend(config.costs.bulldoze)) return;
   if (tile.signal) { tile.signal = null; mark3dDirty(); selectTile(tile); return; }
@@ -394,7 +394,7 @@ function bulldoze(tile) {
       if(tile.x===station.x&&tile.y===station.y){game.cash+=config.costs.bulldoze;flash("Zuerst die Bahnsteigenden entfernen.");return;}
       const otherTiles=stationTiles(station).filter(p=>p.x!==tile.x||p.y!==tile.y);
       const axis=otherTiles.every(p=>p.x===otherTiles[0].x)?"y":"x";
-      if(tile[axis]>Math.min(...otherTiles.map(p=>p[axis]))&&tile[axis]<Math.max(...otherTiles.map(p=>p[axis]))) {game.cash+=config.costs.bulldoze;flash("Nur Bahnsteigenden koennen entfernt werden.");return;}
+      if(tile[axis]>Math.min(...otherTiles.map(p=>p[axis]))&&tile[axis]<Math.max(...otherTiles.map(p=>p[axis]))) {game.cash+=config.costs.bulldoze;flash("Nur Bahnsteigenden können entfernt werden.");return;}
       station.tiles=otherTiles;tile.station=null;tile.build=null;delete tile.links;refreshStationSources(station);mark3dDirty();selectStation(station);return;
     }
     station.closed = true;
@@ -431,15 +431,15 @@ function passable(tile, kind) {
 }
 
 function planBridge(a,b,kind) {
-  if(!["rail","road"].includes(kind)||a.x!==b.x&&a.y!==b.y)throw new Error("Bruecken muessen gerade von Ufer zu Ufer verlaufen.");
+  if(!["rail","road"].includes(kind)||a.x!==b.x&&a.y!==b.y)throw new Error("Brücken müssen gerade von Ufer zu Ufer verlaufen.");
   const axis=a.x===b.x?"y":"x",cross=axis==="x"?"y":"x",start=Math.min(a[axis],b[axis]),end=Math.max(a[axis],b[axis]);
-  if(end-start<2||end-start>33)throw new Error("Eine Bruecke braucht zwei Ufer und 1 bis 32 Wasserfelder.");
+  if(end-start<2||end-start>33)throw new Error("Eine Brücke braucht zwei Ufer und 1 bis 32 Wasserfelder.");
   const bridge={axis,start,end},path=[];
   for(let n=start;n<=end;n++) {
     const p=axis==="x"?{x:n,y:a.y}:{x:a.x,y:n},tile=getTile(p.x,p.y),bank=n===start||n===end;
-    if(!tile||tile.bridge||tile.signal||tile.station!==null)throw new Error("Der Brueckenbereich ist bereits bebaut oder liegt ausserhalb der Karte.");
-    if(bank?tile.terrain==="water"||tile.build&&!passable(tile,kind):tile.terrain!=="water"||tile.build)throw new Error("Zwei freie Ufer waehlen; dazwischen darf nur unbebautes Wasser liegen.");
-    if(bank&&Object.values(railDirections).some(d=>d[cross]&&networkConnected(tile,getTile(tile.x+d.x,tile.y+d.y),kind)))throw new Error("Die Brueckenrampe braucht einen geraden Anschluss ohne Abzweig.");
+    if(!tile||tile.bridge||tile.signal||tile.station!==null)throw new Error("Der Brückenbereich ist bereits bebaut oder liegt außerhalb der Karte.");
+    if(bank?tile.terrain==="water"||tile.build&&!passable(tile,kind):tile.terrain!=="water"||tile.build)throw new Error("Zwei freie Ufer wählen; dazwischen darf nur unbebautes Wasser liegen.");
+    if(bank&&Object.values(railDirections).some(d=>d[cross]&&networkConnected(tile,getTile(tile.x+d.x,tile.y+d.y),kind)))throw new Error("Die Brückenrampe braucht einen geraden Anschluss ohne Abzweig.");
     path.push(p);
   }
   return {path,bridge};
@@ -473,12 +473,12 @@ function routeElevationAt(x,y) {
 function bulldozeBridge(tile) {
   const tiles=bridgeTiles(tile),keys=new Set(tiles.map(t=>tileKey(t.x,t.y))),reserved=reservedTiles();
   if(game.vehicles.some(v=>trainFootprint(v).some(p=>keys.has(tileKey(p.x,p.y))))||[...keys].some(k=>reserved.has(k))) {
-    flash("Die Bruecke ist belegt oder reserviert. Zuerst den gesamten Fahrweg freimachen.");return false;
+    flash("Die Brücke ist belegt oder reserviert. Zuerst den gesamten Fahrweg freimachen.");return false;
   }
   if(!spend(tiles.length*config.costs.bulldoze))return false;
   for(const t of tiles){t.build=null;delete t.bridge;delete t.links;}
   for(const v of game.vehicles)v.blocked=!vehicleRouteAheadOpen(v);
-  mark3dDirty();log("Bruecke vollstaendig abgerissen; Wasser und Ufer bleiben erhalten.");selectTile(tile);return true;
+  mark3dDirty();log("Brücke vollständig abgerissen; Wasser und Ufer bleiben erhalten.");selectTile(tile);return true;
 }
 
 function stationCompatible(station, type) {
@@ -549,7 +549,7 @@ function routeCargo(from, to) {
 function buyVehicle(type, options = {}) {
   const selectedStation = game.selected?.station;
   if (!selectedStation || !stationCompatible(selectedStation, type)) {
-    flash(type === "train" ? "Waehle einen Bahnhof aus." : "Waehle eine Truck-Station aus.");
+    flash(type === "train" ? "Wähle einen Bahnhof aus." : "Wähle eine Truck-Station aus.");
     return;
   }
   const targetChosen = options.target !== undefined && options.target !== "";
@@ -569,7 +569,7 @@ function buyVehicle(type, options = {}) {
   }
   const carCount = type === "train" && options.wagons !== undefined ? Number(options.wagons) + 1 : vehicleCarCount({ type, path: route.path });
   if (!Number.isInteger(carCount) || carCount < 1 || carCount > 9 || (carCount - 1) * 0.58 + 0.5 > route.path.length - 1) {
-    flash("Zu viele Wagen fuer diese Strecke.");
+    flash("Zu viele Wagen für diese Strecke.");
     return;
   }
   const cost = type === "train" ? config.costs.train + Math.max(0, carCount - 5) * 1000 : config.costs.truck;
@@ -850,7 +850,7 @@ function loadThree() {
     three.renderer?.domElement.remove();
     ui.rendererMessage.textContent = THREE
       ? "3D konnte nicht gestartet werden. Bitte WebGL aktivieren oder einen anderen Browser verwenden."
-      : "Die 3D-Bibliothek fehlt. Bitte die Projektdateien vollstaendig bereitstellen.";
+      : "Die 3D-Bibliothek fehlt. Bitte die Projektdateien vollständig bereitstellen.";
     ui.rendererStatus.hidden = false;
     ui.cameraTools.hidden = true;
     ui.retryRenderer.hidden = false;
@@ -1335,7 +1335,7 @@ function updateCabCamera(vehicle) {
   const destination=game.stations[vehicle.dir>0?vehicle.to:vehicle.from];
   document.getElementById("cabDestination").textContent=destination?.name||"";
   document.getElementById("cabSpeedValue").textContent=String(Math.round((vehicle.velocity||0)/1.8*100));
-  document.getElementById("cabStatus").textContent=vehicle.stopped?"Angehalten":vehicle.blocked?"Strecke unterbrochen":vehicle.routeWaiting?"Keine Rueckfahrt":vehicle.reservationWaiting||vehicle.signalWaiting?"Signalhalt":vehicle.servicePhase==="unload"?"Entladen":vehicle.servicePhase==="load"?"Beladen":vehicle.stationWait>0?"Bahnhofshalt":"Unterwegs";
+  document.getElementById("cabStatus").textContent=vehicle.stopped?"Angehalten":vehicle.blocked?"Strecke unterbrochen":vehicle.routeWaiting?"Keine Rückfahrt":vehicle.reservationWaiting||vehicle.signalWaiting?"Signalhalt":vehicle.servicePhase==="unload"?"Entladen":vehicle.servicePhase==="load"?"Beladen":vehicle.stationWait>0?"Bahnhofshalt":"Unterwegs";
 }
 
 function update3dVehicles() {
@@ -1456,7 +1456,7 @@ function selectVehicle(vehicle) {
   ui.speed.textContent=`${Math.round((vehicle.velocity||0)/1.8*100)} km/h`;
   ui.loading.textContent=vehicle.servicePhase==="unload"?"Entladen":vehicle.servicePhase==="load"?vehicle.loadMode==="full"?"Vollbeladung":"Beladen":vehicle.servicePhase==="ready"?"Abfahrt":"-";
   if(vehicle.inDepot)ui.loading.textContent="Im Depot";
-  ui.text.textContent = `Ziel: ${to.name}. Ladung: ${Math.floor(vehicle.load)}/${vehicle.capacity}. ${vehicle.motionState==="braking"&&(vehicle.velocity||0)>0.04?"Bremst.":vehicle.stopped ? "Angehalten." : vehicle.blocked ? "Strecke unterbrochen." : vehicle.routeWaiting ? "Keine erlaubte Rueckfahrt." : vehicle.reservationWaiting ? "Wartet auf freien Fahrweg bis zum sicheren Haltepunkt." : vehicle.signalWaiting ? "Wartet auf freien Signalblock." : vehicle.servicePhase||vehicle.stationWait > 0 ? "Bahnhofshalt: Be-/Entladen und Wenden." : "Unterwegs."}`;
+  ui.text.textContent = `Ziel: ${to.name}. Ladung: ${Math.floor(vehicle.load)}/${vehicle.capacity}. ${vehicle.motionState==="braking"&&(vehicle.velocity||0)>0.04?"Bremst.":vehicle.stopped ? "Angehalten." : vehicle.blocked ? "Strecke unterbrochen." : vehicle.routeWaiting ? "Keine erlaubte Rückfahrt." : vehicle.reservationWaiting ? "Wartet auf freien Fahrweg bis zum sicheren Haltepunkt." : vehicle.signalWaiting ? "Wartet auf freien Signalblock." : vehicle.servicePhase||vehicle.stationWait > 0 ? "Bahnhofshalt: Be-/Entladen und Wenden." : "Unterwegs."}`;
   ui.cargo.textContent = cargoMeta[vehicle.cargo].label;
   if(vehicle.inDepot)ui.text.textContent=`Im Depot: ${Math.floor(vehicle.load)}/${vehicle.capacity} Einheiten. Ziel: ${to.name}.`;
   ui.demand.textContent = to.accepts.map((c) => cargoMeta[c].label).join(", ");
@@ -1466,8 +1466,8 @@ function selectVehicle(vehicle) {
 }
 
 function tileText(tile) {
-  if(tile.bridge)return `${tile.build==="rail"?"Bahnbruecke":"Strassenbruecke"}: ${tile.bridge.end-tile.bridge.start-1} Wasserfelder, ${tile.bridge.end-tile.bridge.start+1} Felder einschliesslich Rampen.`;
-  if (tile.signal) return `${tile.signal.type === "path" ? "Pfadsignal" : "Blocksignal"}, ${tile.signal.oneWay ? "Einweg" : "Beide Richtungen"}. ${signalIsRed(tile) ? "Rot" : "Gruen"}. Block ${railBlocks().get(tileKey(tile.x, tile.y))}.`;
+  if(tile.bridge)return `${tile.build==="rail"?"Bahnbrücke":"Straßenbrücke"}: ${tile.bridge.end-tile.bridge.start-1} Wasserfelder, ${tile.bridge.end-tile.bridge.start+1} Felder einschließlich Rampen.`;
+  if (tile.signal) return `${tile.signal.type === "path" ? "Pfadsignal" : "Blocksignal"}, ${tile.signal.oneWay ? "Einweg" : "Beide Richtungen"}. ${signalIsRed(tile) ? "Rot" : "Grün"}. Block ${railBlocks().get(tileKey(tile.x, tile.y))}.`;
   if (tile.station !== null) return game.stations[tile.station].name;
   if (tile.town !== null) {
     const town = game.towns[tile.town];
@@ -1477,14 +1477,14 @@ function tileText(tile) {
     const industry = game.industries[tile.industry];
     return `${industry.name}: produziert ${cargoMeta[industry.produces].label}.`;
   }
-  if (tile.terrain === "water") return "Wasserflaeche.";
-  return "Freies Land fuer Schienen, Strassen oder Stationen.";
+  if (tile.terrain === "water") return "Wasserfläche.";
+  return "Freies Land für Schienen, Straßen oder Stationen.";
 }
 
 function waitingSummary(station) {
   const parts = Object.keys(cargoMeta)
     .filter(cargo=>stationWaitingAmount(station,cargo)>=1)
-    .map(cargo=>`${Math.floor(stationWaitingAmount(station,cargo))} ${cargoMeta[cargo].label}${station.returnedCargo?.[cargo]?` (${station.returnedCargo[cargo]} Rueckgabe)`:""}`);
+    .map(cargo=>`${Math.floor(stationWaitingAmount(station,cargo))} ${cargoMeta[cargo].label}${station.returnedCargo?.[cargo]?` (${station.returnedCargo[cargo]} Rückgabe)`:""}`);
   return parts.length ? parts.join(", ") : "nichts";
 }
 
@@ -1522,7 +1522,7 @@ function updateUi() {
   refreshCabControls();
   if (typeof refreshManagement === "function") refreshManagement();
   const totals = mapUiTotals();
-  setText(document.querySelector("#trafficStatus"), `${totals.signals} Signale | ${totals.blocks} Bloecke | ${game.vehicles.filter((v) => v.pathReservation).length} Fahrwege`);
+  setText(document.querySelector("#trafficStatus"), `${totals.signals} Signale | ${totals.blocks} Blöcke | ${game.vehicles.filter((v) => v.pathReservation).length} Fahrwege`);
   const assets = companyValue();
   setText(ui.cash, money(game.cash));
   setText(ui.value, money(assets));
@@ -1531,7 +1531,7 @@ function updateUi() {
   if (game.tasks && typeof updateTasks === "function") updateTasks();
   if (typeof puzzleActive === "function" && puzzleActive()) updatePuzzleUi();
   const year = 1950 + Math.floor(game.month / 12);
-  const monthName = ["Jan", "Feb", "Maerz", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"][game.month % 12];
+  const monthName = ["Jan", "Feb", "März", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"][game.month % 12];
   setText(ui.date, `${Math.floor(game.dayProgress) + 1}. ${monthName} ${year}`);
   ui.buyTrain.disabled = !game.selected?.station || game.selected.station.kind !== "rail";
   ui.buyTruck.disabled = !game.selected?.station || game.selected.station.kind !== "road";
@@ -1690,7 +1690,7 @@ function setupEvents() {
   ui.borrow.addEventListener("click", () => {
     game.loan += 20000;
     game.cash += 20000;
-    flash("Darlehen erhoeht.");
+    flash("Darlehen erhöht.");
   });
   ui.repay.addEventListener("click", () => {
     if (game.loan <= 0) return;

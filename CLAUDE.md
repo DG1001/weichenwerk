@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Weichenwerk (formerly "Libre Transport Tycoon"; renamed because "Transport Tycoon" is a trademark, so don't reintroduce it): a self-contained, OpenTTD-inspired railway and transport simulation in the browser (3D only, WebGL via Three.js). It has no build step, no `package.json` and no server. Open `index.html` directly over `file://`. All libraries and model data are vendored locally. **The game must never fetch anything from the network at runtime**, and `tests/browser-startup.cjs` checks this. Internal storage keys and the service-worker cache keep the old `libre-transport-*` prefix on purpose, so existing saves keep loading. The UI text, README and OPENTTD-AUDIT.md are in German, written with ASCII umlaut substitutes (`ae`, `oe`, `ue`, `ss`). Keep that convention in user-facing strings.
+Weichenwerk (formerly "Libre Transport Tycoon"; renamed because "Transport Tycoon" is a trademark, so don't reintroduce it): a self-contained, OpenTTD-inspired railway and transport simulation in the browser (3D only, WebGL via Three.js). It has no build step, no `package.json` and no server. Open `index.html` directly over `file://`. All libraries and model data are vendored locally. **The game must never fetch anything from the network at runtime**, and `tests/browser-startup.cjs` checks this. Internal storage keys and the service-worker cache keep the old `libre-transport-*` prefix on purpose, so existing saves keep loading. The UI text and all documentation are in German with real umlauts and ß (UTF-8). Element ids, anchors, storage keys and puzzle ids stay ASCII.
 
 ## Workflow and documentation (user requirement)
 
 - **Commit early and often**, locally, in small logical steps (e.g. feature, then tests, then docs). Commit messages are in German. Don't push unless asked.
-- With every change, keep these files current (German, ASCII umlaut substitutes):
+- With every change, keep these files current (German):
   - `fachlich.md`: game rules and controls from the player's point of view (costs, speeds, limits, gestures). This is the feature spec.
   - `technisch.md`: architecture, implementation details, save compatibility, dependencies, the test list and the test environment. Add each new test to its "Testliste".
   - `devlog.md`: dated entries, newest first. Record what changed and why, test results, and open points.

@@ -321,12 +321,12 @@ function signalTrackDirection(tile,reversed=false) {
 }
 
 function buildSignal(tile, direction = signalTrackDirection(tile), oneWay = false, type = "block") {
-  if(tile?.bridge){flash("Signale bitte vor oder hinter der Bruecke setzen.");return false;}
+  if(tile?.bridge){flash("Signale bitte vor oder hinter der Brücke setzen.");return false;}
   const dir = railDirections[direction];
   if (!tile || tile.build !== "rail" || !Object.hasOwn(railDirections, direction)
     || Object.values(railDirections).filter((step) => networkConnected(tile,getTile(tile.x + step.x, tile.y + step.y), "rail")).length !== 2
     || !networkConnected(tile,getTile(tile.x + dir.x, tile.y + dir.y), "rail") || !networkConnected(tile,getTile(tile.x - dir.x, tile.y - dir.y), "rail")) {
-    flash("Signale benoetigen ein gerades Gleisfeld mit passender Richtung."); return false;
+    flash("Signale benötigen ein gerades Gleisfeld mit passender Richtung."); return false;
   }
   if (game.vehicles.some((v) => v.type === "train" && trainFootprint(v).some((p) => p.x === tile.x && p.y === tile.y))) {
     flash("Das Gleisfeld ist durch einen Zug belegt."); return false;
@@ -334,7 +334,7 @@ function buildSignal(tile, direction = signalTrackDirection(tile), oneWay = fals
   if (!["block", "path"].includes(type)) return false;
   const signal = { direction, oneWay: Boolean(oneWay), type };
   if (tile.signal?.direction === direction && tile.signal.oneWay === signal.oneWay && (tile.signal.type || "block") === type) return true;
-  if (!railEditSafe(tile, { signal })) { flash("Diese Aenderung wuerde belegte Bloecke verbinden."); return false; }
+  if (!railEditSafe(tile, { signal })) { flash("Diese Änderung würde belegte Blöcke verbinden."); return false; }
   if (!tile.signal && !spend(300)) return false;
   tile.signal = signal;
   mark3dDirty(); selectTile(tile);

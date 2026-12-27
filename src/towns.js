@@ -80,7 +80,7 @@ function updateTownGrowth() {
       passengerVisits:state.passengerCalls.length,goodsVisits:state.goodsCalls.length,earned:supply.earned,delta,houses,status};
     town.growth={...newTownGrowth(game.month),credit:Math.min(1.999999,credit),last,
       history:[...state.history,{month,population:town.population,delta}].slice(-12)};
-    if(delta>0)log(`${town.name} waechst: +${delta} Einwohner, ${houses} neue ${houses===1?"Haus":"Haeuser"}.`);
+    if(delta>0)log(`${town.name} wächst: +${delta} Einwohner, ${houses} neue ${houses===1?"Haus":"Häuser"}.`);
   }
   if(changed) {
     for(const station of game.stations)if(!station.closed)refreshStationSources(station);

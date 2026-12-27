@@ -20,58 +20,58 @@ const puzzle = {
 // third at most this many seconds. tests/puzzles.cjs holds a three-star solution for every puzzle.
 const PUZZLES = [
   { id: "see", title: "Um den See", track: 20, signals: 0, goal: 1, stars: { track: 17, signals: 0, time: 25 },
-    text: "Verbinde die Zeche mit dem Kraftwerk. Ziehe das Gleis Feld fuer Feld mit dem Finger, Zurueckziehen kuerzt es wieder.",
-    hint: "Westlich am See vorbei ist es am kuerzesten.",
+    text: "Verbinde die Zeche mit dem Kraftwerk. Ziehe das Gleis Feld für Feld mit dem Finger, Zurückziehen kürzt es wieder.",
+    hint: "Westlich am See vorbei ist es am kürzesten.",
     map: ["II.........", "...........", "..f.....f..", ".....ww....", "...wwwwww..", "..wwwwwwww.", "..wwwwwwww.", "...wwwwwww.", ".f..wwwww..", "......w....", "..f......f.", "...........", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"] }, { name: "Kraftwerk", tiles: [[10, 11], [9, 11]], accepts: ["coal"] }],
     trains: [{ from: 0, to: 1, wagons: 2, cargo: "coal" }] },
   { id: "signale", title: "Gegenverkehr", track: 0, signals: 4, goal: 2, stars: { track: 0, signals: 3, time: 70 },
-    text: "Zwei Zuege, eine Strecke, ein Ausweichgleis. Gib mit Signalen jeder Richtung ihr eigenes Gleis, sonst stehen sich die Zuege im Weg.",
-    hint: "Ein Zug wartet nur dort, wo hinter ihm frei ist: Einwegsignale auf beide Gleise, am Anfang und am Ende. Links nach Sueden, rechts nach Norden.",
+    text: "Zwei Züge, eine Strecke, ein Ausweichgleis. Gib mit Signalen jeder Richtung ihr eigenes Gleis, sonst stehen sich die Züge im Weg.",
+    hint: "Ein Zug wartet nur dort, wo hinter ihm frei ist: Einwegsignale auf beide Gleise, am Anfang und am Ende. Links nach Süden, rechts nach Norden.",
     map: ["II.........", "...........", "........f..", ".f.........", "...........", "..ff.....f.", "...........", "........f..", ".f.........", "...........", "...f.......", "...........", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"], accepts: ["goods"] }, { name: "Fabrik", tiles: [[10, 11], [9, 11]], accepts: ["coal"], produces: ["goods"] }],
     rails: [[[1, 1], [5, 1], [5, 11], [9, 11]], [[5, 3], [6, 3], [6, 9], [5, 9]]],
     trains: [{ from: 0, to: 1, wagons: 2, cargo: "coal" }, { from: 1, to: 0, wagons: 2, cargo: "goods" }] },
   { id: "ausweiche", title: "Platz schaffen", track: 8, signals: 4, goal: 2, stars: { track: 4, signals: 4, time: 75 },
     text: "Jetzt fehlt das Ausweichgleis. Baue es selbst. Es muss lang genug sein, dass ein ganzer Zug darin steht.",
-    hint: "Vom Streckengleis ein Feld zur Seite, parallel entlang und wieder zurueck. Vier Einwegsignale zwischen die Weichen. Mit vier neuen Gleisen passt ein Zug gerade hinein.",
+    hint: "Vom Streckengleis ein Feld zur Seite, parallel entlang und wieder zurück. Vier Einwegsignale zwischen die Weichen. Mit vier neuen Gleisen passt ein Zug gerade hinein.",
     map: ["II.........", "...........", "...f.......", ".......f...", ".f.........", "...........", "..f.....f..", "...........", ".........f.", ".f.........", "...........", "...........", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"], accepts: ["goods"] }, { name: "Fabrik", tiles: [[10, 11], [9, 11]], accepts: ["coal"], produces: ["goods"] }],
     rails: [[[1, 1], [5, 1], [5, 11], [9, 11]]],
     trains: [{ from: 0, to: 1, wagons: 2, cargo: "coal" }, { from: 1, to: 0, wagons: 2, cargo: "goods" }] },
   { id: "zechen", title: "Zwei Zubringer", track: 0, signals: 2, goal: 2, path: true, stars: { track: 0, signals: 1, time: 95 },
-    text: "Zeche und Farm teilen sich ein Kraftwerk mit einem Gleis. Neu: Pfadsignale. Ein Zug faehrt erst los, wenn sein ganzer Weg bis zum naechsten Halt frei ist.",
-    hint: "Ein Blocksignal prueft nur die Strecke, nicht den Bahnsteig dahinter. Setze Pfadsignale fuer beide Richtungen vor die Weiche, damit niemand auf dem gemeinsamen Stueck wartet.",
+    text: "Zeche und Farm teilen sich ein Kraftwerk mit einem Gleis. Neu: Pfadsignale. Ein Zug faehrt erst los, wenn sein ganzer Weg bis zum nächsten Halt frei ist.",
+    hint: "Ein Blocksignal prüft nur die Strecke, nicht den Bahnsteig dahinter. Setze Pfadsignale für beide Richtungen vor die Weiche, damit niemand auf dem gemeinsamen Stück wartet.",
     map: ["II.......II", "...........", "...........", "...........", "...........", "....www....", ".......ww..", "..ww..www..", "..www..ww..", "...ww......", "...........", "...........", "....III...."],
     stations: [{ name: "Zeche", tiles: [[0, 1], [0, 2]], produces: ["coal"] }, { name: "Farm", tiles: [[10, 1], [10, 2]], produces: ["grain"] }, { name: "Kraftwerk", tiles: [[5, 11], [5, 10]], accepts: ["coal", "grain"] }],
     rails: [[[0, 2], [0, 4], [10, 4], [10, 2]], [[3, 4], [3, 6], [5, 6], [5, 10]]],
     trains: [{ from: 0, to: 2, wagons: 2, cargo: "coal" }, { from: 1, to: 2, wagons: 2, cargo: "grain" }] },
   { id: "ring", title: "Im Kreis", track: 0, signals: 4, goal: 2, path: true, stars: { track: 0, signals: 2, time: 125 },
-    text: "Drei Zuege auf einem Ring, an beiden Enden nur ein Bahnsteig. Lege die Fahrtrichtung fest und lass die Zuege an der richtigen Stelle warten.",
-    hint: "Eine Seite hin, die andere zurueck. Entscheidend ist das letzte Feld vor der Zusammenfuehrung: Dort muss ein Pfadsignal pruefen, ob der Bahnsteig frei ist.",
+    text: "Drei Züge auf einem Ring, an beiden Enden nur ein Bahnsteig. Lege die Fahrtrichtung fest und lass die Züge an der richtigen Stelle warten.",
+    hint: "Eine Seite hin, die andere zurück. Entscheidend ist das letzte Feld vor der Zusammenführung: Dort muss ein Pfadsignal prüfen, ob der Bahnsteig frei ist.",
     map: ["II.........", "...........", "......f....", "...........", ".f.........", ".....ww..f.", "....wwww...", "....wwww...", "....wwww...", ".....ww....", ".f.......f.", "...........", "...f.......", "...........", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"] }, { name: "Kraftwerk", tiles: [[10, 13], [9, 13]], accepts: ["coal"] }],
     rails: [[[1, 1], [3, 1], [3, 11], [7, 11], [7, 13], [9, 13]], [[3, 3], [8, 3], [8, 11], [7, 11]]],
     trains: [0, 1, 2].map(() => ({ from: 0, to: 1, wagons: 2, cargo: "coal" })) },
-  { id: "drei", title: "Drei Zuege", track: 12, signals: 8, goal: 2, path: true, stars: { track: 5, signals: 4, time: 125 },
-    text: "Drei Zuege, eine Strecke. Zwei Ausweichgleise sind der sichere Weg. Geht es auch mit einem?",
+  { id: "drei", title: "Drei Züge", track: 12, signals: 8, goal: 2, path: true, stars: { track: 5, signals: 4, time: 125 },
+    text: "Drei Züge, eine Strecke. Zwei Ausweichgleise sind der sichere Weg. Geht es auch mit einem?",
     hint: "Mit Blocksignalen braucht es zwei Ausweichgleise. Mit Pfadsignalen reicht eines: Der Zug wartet darin, bis der Bahnsteig am Ende frei ist.",
     map: ["II.........", "........f..", "...........", "..f........", "...........", "...........", ".f.......f.", "...........", "...........", "..f.....f..", "...........", "...........", ".f.........", "........f..", "..f........", "...........", "...........", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"], accepts: ["goods"] }, { name: "Fabrik", tiles: [[10, 16], [9, 16]], accepts: ["coal"], produces: ["goods"] }],
     rails: [[[1, 1], [5, 1], [5, 16], [9, 16]]],
     trains: [{ from: 0, to: 1, wagons: 2, cargo: "coal" }, { from: 1, to: 0, wagons: 2, cargo: "goods" }, { from: 0, to: 1, wagons: 2, cargo: "coal" }] },
   { id: "ecke", title: "Von Ecke zu Ecke", track: 28, signals: 4, goal: 2, path: true, stars: { track: 24, signals: 4, time: 80 },
-    text: "Leeres Land, zwei lange Zuege, knappes Gleis. Plane die Strecke so, dass zwischen den Seen Platz zum Ausweichen bleibt.",
-    hint: "Die kuerzeste Strecke braucht 19 Gleise. Zwischen den Seen liegen zwei freie Reihen: genau dort passt das Ausweichgleis hin. Drei Wagen brauchen ein Feld mehr.",
+    text: "Leeres Land, zwei lange Züge, knappes Gleis. Plane die Strecke so, dass zwischen den Seen Platz zum Ausweichen bleibt.",
+    hint: "Die kürzeste Strecke braucht 19 Gleise. Zwischen den Seen liegen zwei freie Reihen: genau dort passt das Ausweichgleis hin. Drei Wagen brauchen ein Feld mehr.",
     map: ["II...f.....", ".......f...", "....ww.....", "...wwwww...", "f..wwwwww..", "....wwww...", "...........", ".f.......f.", "...........", ".wwwww.....", ".wwwwwww...", "..wwwww....", ".......f...", "...f.......", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"], accepts: ["goods"] }, { name: "Fabrik", tiles: [[10, 13], [9, 13]], accepts: ["coal"], produces: ["goods"] }],
     trains: [{ from: 0, to: 1, wagons: 3, cargo: "coal" }, { from: 1, to: 0, wagons: 3, cargo: "goods" }] },
   { id: "vier", title: "Vier Ecken", track: 40, signals: 8, goal: 2, path: true, stars: { track: 35, signals: 4, time: 122 },
-    text: "Zwei Linien ueber Kreuz, vier Zuege, eine Engstelle. Fuer getrennte Strecken reicht das Gleis nicht: Die Linien muessen sich etwas teilen.",
-    hint: "Fuehre beide Linien in der Mitte zusammen und lege dort ein zweites Gleis daneben. Nach Sueden das eine, nach Norden das andere, jeweils mit Pfadsignalen.",
+    text: "Zwei Linien über Kreuz, vier Züge, eine Engstelle. Für getrennte Strecken reicht das Gleis nicht: Die Linien müssen sich etwas teilen.",
+    hint: "Führe beide Linien in der Mitte zusammen und lege dort ein zweites Gleis daneben. Nach Süden das eine, nach Norden das andere, jeweils mit Pfadsignalen.",
     map: ["II.......II", "...........", "...........", "....f......", "...........", "ww.......ww", "www.....www", "wwww...wwww", "www.....www", "ww.......ww", "...........", "......f....", "...........", "...........", "II.......II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [0, 2]], produces: ["coal"] }, { name: "Farm", tiles: [[10, 1], [10, 2]], produces: ["grain"] },
-      { name: "Muehle", tiles: [[0, 13], [0, 12]], accepts: ["grain"] }, { name: "Kraftwerk", tiles: [[10, 13], [10, 12]], accepts: ["coal"] }],
+      { name: "Mühle", tiles: [[0, 13], [0, 12]], accepts: ["grain"] }, { name: "Kraftwerk", tiles: [[10, 13], [10, 12]], accepts: ["coal"] }],
     trains: [{ from: 0, to: 3, wagons: 2, cargo: "coal" }, { from: 1, to: 2, wagons: 2, cargo: "grain" }, { from: 0, to: 3, wagons: 2, cargo: "coal" }, { from: 1, to: 2, wagons: 2, cargo: "grain" }] },
 ];
 
@@ -224,15 +224,15 @@ function tracePuzzle(tile) {
     const nextTile = at(next);
     // Sliding along connected track before leaving it only moves the starting point.
     if (path.length === 1 && networkConnected(at(last), nextTile, "rail")) { path[0] = next; construction.start = { ...next }; continue; }
-    if (closedPlatform(nextTile)) { construction.error = "Der Bahnsteig laesst sich nur am offenen Ende anschliessen."; break; }
-    if (!constructionPointAllowed(nextTile, true, "rail")) { construction.error = "Hier laesst sich kein Gleis bauen."; break; }
+    if (closedPlatform(nextTile)) { construction.error = "Der Bahnsteig lässt sich nur am offenen Ende anschließen."; break; }
+    if (!constructionPointAllowed(nextTile, true, "rail")) { construction.error = "Hier lässt sich kein Gleis bauen."; break; }
     path.push(next);
   }
   if (!erase) {
     const fresh = path.filter((p) => !at(p).build).length, left = puzzle.level.track - puzzle.trackUsed;
-    if (!constructionPointAllowed(at(path[0]), true, "rail")) construction.error = "Hier laesst sich kein Gleis bauen.";
-    else if (path.length > 1 && closedPlatform(at(path[0]))) construction.error = "Der Bahnsteig laesst sich nur am offenen Ende anschliessen.";
-    else if (fresh > left) construction.error = `Dafuer reichen die Gleise nicht: ${fresh} noetig, ${left} uebrig.`;
+    if (!constructionPointAllowed(at(path[0]), true, "rail")) construction.error = "Hier lässt sich kein Gleis bauen.";
+    else if (path.length > 1 && closedPlatform(at(path[0]))) construction.error = "Der Bahnsteig lässt sich nur am offenen Ende anschließen.";
+    else if (fresh > left) construction.error = `Dafür reichen die Gleise nicht: ${fresh} nötig, ${left} übrig.`;
   }
   construction.cost = 0; construction.revision++;
 }
@@ -245,10 +245,10 @@ function finishPuzzleDrawing() {
     cancelConstruction();
     return editPuzzle(() => erasePuzzleTiles(points));
   }
-  if (path.length < 2) { cancelConstruction(); if (error) flash(error); else flash("Zum Bauen ueber die Felder ziehen."); return false; }
+  if (path.length < 2) { cancelConstruction(); if (error) flash(error); else flash("Zum Bauen über die Felder ziehen."); return false; }
   // An obstacle only ends the line; too little track or a bad start cancels it.
   const allowed = constructionPointAllowed(getTile(path[0].x, path[0].y), true, "rail") && !closedPlatform(getTile(path[0].x, path[0].y));
-  if (error && (!allowed || error.startsWith("Dafuer"))) { cancelConstruction(); flash(error); return false; }
+  if (error && (!allowed || error.startsWith("Dafür"))) { cancelConstruction(); flash(error); return false; }
   construction.error = ""; construction.frozen = true;
   const built = editPuzzle(() => confirmConstruction());
   if (!built) cancelConstruction(); else if (error) flash(error);
@@ -267,7 +267,7 @@ function erasePuzzleTiles(points) {
       if (next?.links) next.links &= ~networkBit(next, tile);
     }
   }
-  if (!changed) { if (points.length === 1) flash(puzzle.fixed.has(tileKey(points[0].x, points[0].y)) ? "Dieses Gleis gehoert zum Raetsel und bleibt." : "Hier ist nichts zu entfernen."); return false; }
+  if (!changed) { if (points.length === 1) flash(puzzle.fixed.has(tileKey(points[0].x, points[0].y)) ? "Dieses Gleis gehört zum Rätsel und bleibt." : "Hier ist nichts zu entfernen."); return false; }
   // Signals need exactly two connections; one next to a removed tile goes with it.
   for (const tile of game.map.flat()) if (tile.signal && !signalTrackDirection(tile)) tile.signal = null;
   return true;
@@ -278,7 +278,7 @@ function cyclePuzzleSignal(tile) {
   const axis = signalTrackDirection(tile), type = puzzle.signalType;
   if (!axis) { flash(tile && passable(tile, "rail") ? "Signale brauchen ein gerades Gleis ohne Weiche." : "Signale stehen auf Gleisen."); return false; }
   const old = tile.signal;
-  if (!old && puzzle.signalUsed >= puzzle.level.signals) { flash(puzzle.level.signals ? "Alle Signale sind verbaut." : "Dieses Raetsel geht ohne Signale."); return false; }
+  if (!old && puzzle.signalUsed >= puzzle.level.signals) { flash(puzzle.level.signals ? "Alle Signale sind verbaut." : "Dieses Rätsel geht ohne Signale."); return false; }
   return editPuzzle(() => {
     if (!old) tile.signal = { direction: axis, oneWay: true, type };
     else if ((old.type || "block") !== type) tile.signal = { ...old, type };
@@ -293,7 +293,7 @@ function puzzleRouteError() {
   for (const [i, train] of puzzle.level.trains.entries()) {
     const from = game.stations[train.from], to = game.stations[train.to];
     if (!findPath(from, to, "rail")) return `Zug ${i + 1} findet keinen Weg von ${from.name} nach ${to.name}.`;
-    if (!findPath(to, from, "rail")) return `Zug ${i + 1} findet keinen Rueckweg von ${to.name} nach ${from.name}.`;
+    if (!findPath(to, from, "rail")) return `Zug ${i + 1} findet keinen Rückweg von ${to.name} nach ${from.name}.`;
   }
   return "";
 }
@@ -431,7 +431,7 @@ function openPuzzle(index) {
   Object.assign(game, { cash: 1e9, loan: 0, speed: 2, selected: null, hover: null, log: [], stats: null, tasks: null, tool: level.track ? "rail" : "signal", showBlocks: true });
   Object.assign(puzzle, { level, phase: "build", undo: [], trains: [], time: 0, rest: 0, result: null, signalType: "block", hintShown: false });
   mapCoordinates.last = null; mapCoordinates.target = null; three.inertia = null;
-  if (!applyPuzzleLayout(puzzleProgress().layouts[level.id] || [])) flash("Der gespeicherte Bau passt nicht mehr, das Raetsel beginnt neu.");
+  if (!applyPuzzleLayout(puzzleProgress().layouts[level.id] || [])) flash("Der gespeicherte Bau passt nicht mehr, das Rätsel beginnt neu.");
   puzzleUi.showText = true;
   document.body.dataset.mode = "puzzle";
   lastFrame = performance.now();
@@ -616,7 +616,7 @@ function renderPuzzleDialog() {
     const best = solved[level.id];
     title.textContent = `${i + 1}. ${level.title}`;
     stars.className = "puzzle-stars"; stars.textContent = starText(best?.stars || 0); stars.setAttribute("aria-label", `${best?.stars || 0} von 3 Sternen`);
-    info.textContent = `${level.trains.length} ${level.trains.length === 1 ? "Zug" : "Zuege"} | ${level.track ? `${level.track} Gleise` : "Gleis liegt schon"} | ${level.signals ? `${level.signals} Signale` : "ohne Signale"}`;
+    info.textContent = `${level.trains.length} ${level.trains.length === 1 ? "Zug" : "Züge"} | ${level.track ? `${level.track} Gleise` : "Gleis liegt schon"} | ${level.signals ? `${level.signals} Signale` : "ohne Signale"}`;
     button.type = "button"; button.className = puzzle.level === level ? "current" : ""; button.append(title, stars, info);
     button.addEventListener("click", () => { document.getElementById("puzzleDialog").close(); openPuzzle(i); });
     item.append(button);
@@ -643,7 +643,7 @@ function initPuzzles() {
   on("puzzleBlocks", () => { game.showBlocks = !game.showBlocks; mark3dDirty(); });
   on("puzzleFit", fitPuzzleCamera);
   on("puzzleUndo", undoPuzzle);
-  on("puzzleClear", () => { if (clearPuzzle()) flash("Alles entfernt. Rueckgaengig holt es zurueck."); });
+  on("puzzleClear", () => { if (clearPuzzle()) flash("Alles entfernt. Rückgängig holt es zurück."); });
   on("puzzleStart", () => { puzzleUi.showText = false; startPuzzleRun(); });
   on("puzzleStop", stopPuzzleRun);
   on("puzzleRebuild", () => { stopPuzzleRun(); renderPuzzleUi(); fitPuzzleCamera(); });

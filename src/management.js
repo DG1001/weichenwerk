@@ -23,7 +23,7 @@ function invalidateVehicleMesh(vehicle) {
 
 function sellVehicle(vehicle) {
   if (!vehicle.stopped || !vehicleAtStation(vehicle) || vehicle.load > 0 || (vehicle.velocity||0)>0.01) {
-    flash("Verkauf nur angehalten, leer und am Bahnhof moeglich.");
+    flash("Verkauf nur angehalten, leer und am Bahnhof möglich.");
     return false;
   }
   const refund = Math.round((vehicle.purchaseCost || config.costs[vehicle.type]) * 0.65);
@@ -39,13 +39,13 @@ function unloadForDepot(vehicle) {
   const station = vehicle.inDepot ? game.stations[vehicle.cargoOrigin]||vehicleAtStation(vehicle) : vehicleAtStation(vehicle);
   if (!vehicle.stopped || !station || vehicle.load <= 0) return false;
   if (vehicle.inDepot || vehicle.cargoOrigin === station.id) {
-    if(!returnCargoToStation(station,vehicle.cargo,vehicle.load)){flash("Rueckgabelager ist voll. Die Fracht bleibt an Bord.");return false;}
+    if(!returnCargoToStation(station,vehicle.cargo,vehicle.load)){flash("Rückgabelager ist voll. Die Fracht bleibt an Bord.");return false;}
     vehicle.load = 0;
     vehicle.cargoOrigin = null;
-    flash("Fracht zur Quelle zurueckgegeben.");
+    flash("Fracht zur Quelle zurückgegeben.");
     return true;
   }
-  if (!station.accepts.includes(vehicle.cargo)) { flash("Dieser Halt nimmt die Fracht nicht an. Fuer eine Rueckgabe zuerst ins Depot bergen."); return false; }
+  if (!station.accepts.includes(vehicle.cargo)) { flash("Dieser Halt nimmt die Fracht nicht an. Für eine Rückgabe zuerst ins Depot bergen."); return false; }
   const direction = vehicle.dir, mode = vehicle.loadMode;
   vehicle.dir = vehicle.index === 0 ? -1 : 1;
   vehicle.loadMode = "none";
@@ -58,7 +58,7 @@ function unloadForDepot(vehicle) {
 function applyVehicleOrder(vehicle, options) {
   const origin = vehicleAtStation(vehicle);
   if (!vehicle.stopped || !origin || vehicle.load > 0 || (vehicle.velocity||0)>0.01) {
-    flash("Auftrag und Umruestung nur angehalten, leer und am Bahnhof aendern.");
+    flash("Auftrag und Umrüstung nur angehalten, leer und am Bahnhof ändern.");
     return false;
   }
   const target = game.stations[Number(options.target)];
@@ -118,7 +118,7 @@ function recoverVehicle(vehicle) {
 
 function launchRecoveredVehicle(vehicle) {
   const path=findPath(game.stations[vehicle.from],game.stations[vehicle.to],routeTypeForVehicle(vehicle.type));
-  if(!path || path.length-1<(vehicleCarCount(vehicle)-1)*0.58+0.5){flash("Keine befahrbare Strecke fuer diesen Zug. Auftrag oder Gleise zuerst aendern.");return false;}
+  if(!path || path.length-1<(vehicleCarCount(vehicle)-1)*0.58+0.5){flash("Keine befahrbare Strecke für diesen Zug. Auftrag oder Gleise zuerst ändern.");return false;}
   const candidate={...vehicle,path,inDepot:false,stopped:false,index:0,dir:1,progress:0,pathReservation:null};
   if(vehicle.type==="train"&&!prepareRailPlacement(candidate,vehicle)){flash("Der Startbereich ist belegt. Fahrzeug bleibt im Depot.");return false;}
   Object.assign(vehicle,candidate,{blocked:false,signalWaiting:false,reservationWaiting:false,routeWaiting:false});
@@ -137,7 +137,7 @@ function validWorldSize(width,height) {
 
 function backupWorld() {
   try {localStorage.setItem("libre-transport-previous-world-v1",JSON.stringify(createSave()));return true;}
-  catch {return window.confirm("Sicherung im Browser nicht moeglich. Trotzdem fortfahren? Der alte Stand sollte vorher exportiert werden.");}
+  catch {return window.confirm("Sicherung im Browser nicht möglich. Trotzdem fortfahren? Der alte Stand sollte vorher exportiert werden.");}
 }
 
 function startNewWorld(width,height,settings=createLandscapeSettings(undefined,"mixed",width,height)) {
@@ -200,7 +200,7 @@ function initWorldControls() {
   byId("worldForm").addEventListener("submit",event=>{
     event.preventDefault();const [width,height]=size.value.split("x").map(Number);
     const reset=event.submitter?.value==="new";
-    if(!window.confirm(reset?"Neue Welt starten? Der aktuelle Stand wird ersetzt und nach Moeglichkeit als vorherige Welt gesichert.":"Karte vergroessern? Bestehende Strecken, Fahrzeuge und Finanzen bleiben erhalten."))return;
+    if(!window.confirm(reset?"Neue Welt starten? Der aktuelle Stand wird ersetzt und nach Möglichkeit als vorherige Welt gesichert.":"Karte vergrößern? Bestehende Strecken, Fahrzeuge und Finanzen bleiben erhalten."))return;
     if((reset?startNewWorld(width,height,settings()):expandWorld(width,height))){dialog.close();flash(reset?"Neue Welt gestartet.":"Karte erweitert.");}
     refresh();
   });
@@ -242,7 +242,7 @@ function refreshManagement(force = false) {
       button.setAttribute("aria-pressed", String(item === vehicle));
       button.textContent = `${item.type === "train" ? "Zug" : "Truck"} ${item.id + 1} - ${cargoMeta[item.cargo].label}`;
       const detail = document.createElement("small");
-      detail.textContent = `${item.load}/${item.capacity} | ${Math.round((item.velocity||0)/1.8*100)} km/h | ${item.inDepot?"Im Depot":item.stopped ? "Angehalten" : item.blocked ? "Blockiert" : item.routeWaiting ? "Keine Rueckfahrt" : item.reservationWaiting ? "Wartet auf Fahrweg" : item.signalWaiting ? "Signalhalt" : item.servicePhase||item.stationWait > 0 ? "Bahnhofshalt" : "Unterwegs"}`;
+      detail.textContent = `${item.load}/${item.capacity} | ${Math.round((item.velocity||0)/1.8*100)} km/h | ${item.inDepot?"Im Depot":item.stopped ? "Angehalten" : item.blocked ? "Blockiert" : item.routeWaiting ? "Keine Rückfahrt" : item.reservationWaiting ? "Wartet auf Fahrweg" : item.signalWaiting ? "Signalhalt" : item.servicePhase||item.stationWait > 0 ? "Bahnhofshalt" : "Unterwegs"}`;
       button.append(detail);
       button.addEventListener("click", () => { selectVehicle(item); refreshManagement(true); });
       return button;
@@ -271,7 +271,7 @@ function refreshManagement(force = false) {
   const editable = Boolean(vehicle.stopped && origin && vehicle.load === 0);
   byId("sellVehicle").disabled = !editable;
   byId("unloadVehicle").disabled = !vehicle.stopped || !origin || vehicle.load === 0;
-  byId("unloadVehicle").textContent=vehicle.inDepot?"Fracht zurueckgeben":"Entladen";
+  byId("unloadVehicle").textContent=vehicle.inDepot?"Fracht zurückgeben":"Entladen";
   for (const control of byId("orderForm").elements) control.disabled = !editable;
   byId("orderWagons").disabled = !editable || vehicle.type !== "train";
 }
@@ -287,9 +287,9 @@ function createSave() {
 }
 
 function decodeSave(text) {
-  if (typeof text !== "string" || text.length > 16_000_000) throw new Error("Spielstand zu gross.");
+  if (typeof text !== "string" || text.length > 16_000_000) throw new Error("Spielstand zu groß.");
   const file = JSON.parse(text);
-  const check = (condition) => { if (!condition) throw new Error("Ungueltiger oder inkompatibler Spielstand."); };
+  const check = (condition) => { if (!condition) throw new Error("Ungültiger oder inkompatibler Spielstand."); };
   const number = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
   const integer = (value, min, max) => Number.isInteger(value) && number(value, min, max);
   const list = (value, max) => Array.isArray(value) && value.length <= max;
@@ -447,8 +447,8 @@ function saveGame(quiet = false) {
     if (!quiet) flash("Spielstand gespeichert.");
     return true;
   } catch {
-    byId("saveStatus").textContent = "Speichern nicht moeglich. JSON-Export verfuegbar.";
-    if (!quiet) flash("Browser-Speicher nicht verfuegbar. Bitte exportieren.");
+    byId("saveStatus").textContent = "Speichern nicht möglich. JSON-Export verfügbar.";
+    if (!quiet) flash("Browser-Speicher nicht verfügbar. Bitte exportieren.");
     return false;
   }
 }
@@ -474,15 +474,15 @@ function initManagement() {
     try {
       const file = event.target.files[0];
       if (!file) return;
-      if (file.size > 16_000_000) throw new Error("Spielstand zu gross.");
+      if (file.size > 16_000_000) throw new Error("Spielstand zu groß.");
       const text = await file.text(); decodeSave(text);
       if (window.confirm("Importierten Spielstand laden und den aktuellen Stand ersetzen?")) { restoreSave(text); saveGame(true); flash("Spielstand importiert."); }
-    } catch { flash("Ungueltige oder inkompatible Spielstand-Datei."); }
+    } catch { flash("Ungültige oder inkompatible Spielstand-Datei."); }
     finally { event.target.value = ""; }
   });
   byId("toggleVehicle").addEventListener("click", () => { if (game.selected?.vehicle) startStopVehicle(game.selected.vehicle); refreshManagement(true); });
   byId("sellVehicle").addEventListener("click", () => {
-    if (game.selected?.vehicle && window.confirm("Fahrzeug fuer 65 % des Kaufwerts verkaufen?")) sellVehicle(game.selected.vehicle);
+    if (game.selected?.vehicle && window.confirm("Fahrzeug für 65 % des Kaufwerts verkaufen?")) sellVehicle(game.selected.vehicle);
     refreshManagement(true);
   });
   byId("unloadVehicle").addEventListener("click", () => { if (game.selected?.vehicle) unloadForDepot(game.selected.vehicle); refreshManagement(true); });
@@ -500,7 +500,7 @@ function initManagement() {
     refreshManagement(true);
   });
   try { const saved = localStorage.getItem(saveKey); if (saved) { restoreSave(saved); byId("saveStatus").textContent = "Spielstand fortgesetzt"; } }
-  catch { byId("saveStatus").textContent = "Spielstand ungueltig; nicht ueberschrieben"; management.invalidSave = true; }
+  catch { byId("saveStatus").textContent = "Spielstand ungültig; nicht überschrieben"; management.invalidSave = true; }
   setInterval(() => { if (!management.invalidSave) saveGame(true); }, 15000);
   window.addEventListener("pagehide", () => { if (!management.invalidSave) saveGame(true); });
   refreshManagement(true);

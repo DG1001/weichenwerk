@@ -2,7 +2,7 @@
 
 The local `icons/arrow-left-right.svg`, `icons/locate-fixed.svg`, `icons/eye.svg` and `icons/log-out.svg` UI icons are from Lucide 0.468.0 (ISC; original notice in `icons/LICENSE.txt`). Sources: https://github.com/lucide-icons/lucide/tree/0.468.0/icons. They are not part of the 30-model 3D library.
 
-Selected models by **Kenney**, licensed **CC0 1.0**. Original license notices are retained in `licenses/`. Train Kit additionally credits Guus Vermeulen and Tony Schaer.
+Selected models by **Kenney**, licensed **CC0 1.0**. Original license notices are retained in `licenses/`. Train Kit additionally credits Guus Vermeulen and Tony Schär.
 
 Sources verified on 2026-10-31:
 

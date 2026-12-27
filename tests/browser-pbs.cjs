@@ -63,7 +63,7 @@ const { pathToFileURL } = require('node:url');
       });
       assert.ok(progress.safe&&progress.shared>10&&progress.returned);
       await page.evaluate(text=>restoreSave(text),savedFile);
-      await page.getByRole('button',{name:'Signalbloecke',exact:true}).click();
+      await page.getByRole('button',{name:'Signalblöcke',exact:true}).click();
       await page.locator('#threeViewport canvas').scrollIntoViewIfNeeded();
       await page.locator('#threeViewport canvas').screenshot({path:`artifacts/pbs-blocks-${viewport.width}.png`});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

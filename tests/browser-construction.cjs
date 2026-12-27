@@ -60,7 +60,7 @@ function pixels(buffer){const p=PNG.sync.read(buffer),colors=new Set();for(let i
       await page.locator('#confirmBuild').click();
       assert.equal(await page.evaluate(()=>networkConnected(getTile(12,18),getTile(12,19),'rail')),false);
       assert.equal(await page.evaluate(()=>findPath({x:5,y:18},{x:22,y:19},'rail')),null);
-      await page.getByRole('button',{name:'Strasse',exact:true}).click();await drag([7,16],[20,16]);
+      await page.getByRole('button',{name:'Straße',exact:true}).click();await drag([7,16],[20,16]);
       assert.equal(await page.evaluate(()=>game.map.flat().filter(t=>t.build==='road').length),0);
       await page.locator('#confirmBuild').click();assert.ok(await page.evaluate(()=>findPath({x:7,y:16},{x:20,y:16},'road')));
       await page.evaluate(()=>{saveGame(true);});await page.reload();await page.waitForFunction(()=>three.ready);

@@ -38,14 +38,14 @@
             <strong id="vehicleLabel">0</strong>
           </div>
         </section>
-        <button id="puzzleButton" class="puzzle-open" type="button" title="Gleisraetsel: mit wenig Gleis und Signalen viele Zuege fahren lassen">Raetsel</button>
+        <button id="puzzleButton" class="puzzle-open" type="button" title="Gleisrätsel: mit wenig Gleis und Signalen viele Züge fahren lassen">Rätsel</button>
         <a class="help-link" href="help.html" target="_blank" rel="noopener" title="Hilfe" aria-label="Hilfe">?</a>
       </header>
 
       <section class="workspace">
         <aside class="panel tools" aria-label="Werkzeuge">
           <div class="tool-grid" role="group" aria-label="Bauwerkzeuge">
-            <button class="tool active" data-tool="inspect" title="Auswaehlen">
+            <button class="tool active" data-tool="inspect" title="Auswählen">
               <span class="icon inspect" aria-hidden="true"></span>
               <span>Info</span>
             </button>
@@ -53,9 +53,9 @@
               <span class="icon rail" aria-hidden="true"></span>
               <span>Schiene</span>
             </button>
-            <button class="tool" data-tool="road" title="Strasse bauen">
+            <button class="tool" data-tool="road" title="Straße bauen">
               <span class="icon road" aria-hidden="true"></span>
-              <span>Strasse</span>
+              <span>Straße</span>
             </button>
             <button class="tool" data-tool="station" title="Bahnhof bauen">
               <span class="icon station" aria-hidden="true"></span>
@@ -65,15 +65,15 @@
               <span class="icon bulldoze" aria-hidden="true"></span>
               <span>Abriss</span>
             </button>
-            <button class="tool" data-tool="signal" title="Signal setzen oder aendern">
+            <button class="tool" data-tool="signal" title="Signal setzen oder ändern">
               <span class="icon signal" aria-hidden="true"></span><span>Signal</span>
             </button>
           </div>
 
           <div class="field route-options">
             <label for="routeMode">Streckenplanung</label>
-            <select id="routeMode"><option value="avoid">Hindernisse umfahren</option><option value="direct">Direkt (X, dann Y)</option><option value="bridge">Bruecke ueber Wasser</option><option value="loop">Ausweichgleis mit Signalen</option></select>
-            <a class="help-inline" href="help.html#strecken" target="_blank" rel="noopener">Hilfe: Strecken, Bruecken, Ausweichgleise</a>
+            <select id="routeMode"><option value="avoid">Hindernisse umfahren</option><option value="direct">Direkt (X, dann Y)</option><option value="bridge">Brücke über Wasser</option><option value="loop">Ausweichgleis mit Signalen</option></select>
+            <a class="help-inline" href="help.html#strecken" target="_blank" rel="noopener">Hilfe: Strecken, Brücken, Ausweichgleise</a>
           </div>
           <div class="field station-options">
             <label for="stationKind">Stationstyp</label>
@@ -96,7 +96,7 @@
               <label class="checkbox-field"><input id="signalBothDirections" type="checkbox" checked> Beide Richtungen</label>
               <button id="flipSignal" type="button" title="Richtung umkehren" aria-label="Richtung umkehren" aria-pressed="false" disabled><img src="src/assets/icons/arrow-left-right.svg" width="20" height="20" alt=""></button>
             </div>
-            <output id="trafficStatus">0 Signale | 0 Bloecke</output>
+            <output id="trafficStatus">0 Signale | 0 Blöcke</output>
             <a class="help-inline" href="help.html#pfadsignale" target="_blank" rel="noopener">Block oder Pfad? Hilfe zu Signalen</a>
           </div>
 
@@ -109,8 +109,8 @@
             <button id="loadGame">Laden</button>
             <button id="exportGame">Exportieren</button>
             <button id="importGame">Importieren</button>
-            <button id="worldSettings">Neue Welt / Kartengroesse</button>
-            <button id="townListButton">Staedte</button>
+            <button id="worldSettings">Neue Welt / Kartengröße</button>
+            <button id="townListButton">Städte</button>
             <button id="openCoordinates" type="button" title="Zu Koordinaten springen">Zu Koordinaten</button>
             <button id="taskButton" type="button" title="Optionale Aufgaben, die immer schwieriger werden">Aufgaben</button>
             <input id="importFile" type="file" accept=".json,application/json" hidden>
@@ -129,13 +129,13 @@
             <button id="retryRenderer" hidden>Neu laden</button>
           </div>
           <div class="camera-tools" role="group" aria-label="Kamera" hidden>
-            <button id="zoomIn" title="Vergroessern" aria-label="Vergroessern">+</button>
+            <button id="zoomIn" title="Vergrößern" aria-label="Vergrößern">+</button>
             <button id="zoomOut" title="Verkleinern" aria-label="Verkleinern">-</button>
             <button id="fitCamera" title="Gesamte Karte" aria-label="Gesamte Karte">&#x26F6;</button>
-            <button id="toggleBlocks" title="Signalbloecke" aria-label="Signalbloecke" aria-pressed="false">#</button>
+            <button id="toggleBlocks" title="Signalblöcke" aria-label="Signalblöcke" aria-pressed="false">#</button>
           </div>
-          <div id="cabView" class="cab-view" aria-label="Fuehrerhaus" hidden>
-            <div class="cab-header"><strong id="cabVehicleName"></strong><button id="exitCab" type="button" title="Fuehrerhaus verlassen (Escape)" aria-label="Fuehrerhaus verlassen"><img src="src/assets/icons/log-out.svg" width="20" height="20" alt=""></button></div>
+          <div id="cabView" class="cab-view" aria-label="Führerhaus" hidden>
+            <div class="cab-header"><strong id="cabVehicleName"></strong><button id="exitCab" type="button" title="Führerhaus verlassen (Escape)" aria-label="Führerhaus verlassen"><img src="src/assets/icons/log-out.svg" width="20" height="20" alt=""></button></div>
             <div class="cab-dashboard"><span id="cabDestination"></span><output id="cabSpeed"><span id="cabSpeedValue">0</span> <small>km/h</small></output><span id="cabStatus"></span><button id="resetCabLook" type="button" title="Geradeaus blicken" aria-label="Geradeaus blicken"><img src="src/assets/icons/locate-fixed.svg" width="20" height="20" alt=""></button></div>
           </div>
           <div id="puzzleLabels" class="puzzle-labels" aria-hidden="true" hidden></div>
@@ -149,7 +149,7 @@
             <h2 id="selectionTitle">Willkommen</h2>
             <span id="tileBadge">Welt</span>
           </div>
-          <p id="selectionText">Waehle ein Werkzeug und klicke auf die Karte.</p>
+          <p id="selectionText">Wähle ein Werkzeug und klicke auf die Karte.</p>
 
           <div class="stat-list">
             <div><span>Fracht</span><strong id="cargoLabel">-</strong></div>
@@ -170,7 +170,7 @@
               <div><span>Personenbewegungen</span><strong id="townMovements">0 an / 0 ab</strong></div>
               <div><span>Halte Personen / Waren</span><strong id="townVisits">0 / 0</strong></div>
             </div>
-            <label for="townGrowthProgress">Naechstes Haus</label>
+            <label for="townGrowthProgress">Nächstes Haus</label>
             <progress id="townGrowthProgress" value="0" max="1"></progress>
             <output id="townGrowthStatus">Noch kein Verkehr</output>
             <output id="townPreviousSupply"></output>
@@ -197,7 +197,7 @@
           </section>
           <section id="vehicleEditor" class="fleet-section" hidden>
             <div class="vehicle-actions">
-              <button id="enterCab" type="button" class="cab-enter" title="Blick aus dem Fuehrerhaus" aria-pressed="false"><img src="src/assets/icons/eye.svg" width="18" height="18" alt="">Fuehrerhaus</button>
+              <button id="enterCab" type="button" class="cab-enter" title="Blick aus dem Führerhaus" aria-pressed="false"><img src="src/assets/icons/eye.svg" width="18" height="18" alt="">Führerhaus</button>
               <button id="toggleVehicle" title="Fahrzeug anhalten oder starten">Anhalten</button>
               <button id="sellVehicle">Verkaufen</button>
               <button id="unloadVehicle">Entladen</button>
@@ -212,10 +212,10 @@
               <label for="orderWagons">Wagen</label>
               <input id="orderWagons" type="number" min="1" max="8" required>
               <label for="orderLoad">Beladung</label>
-              <select id="orderLoad"><option value="available">Verfuegbare Fracht</option><option value="full">Vollbeladung</option><option value="none">Nicht laden</option></select>
+              <select id="orderLoad"><option value="available">Verfügbare Fracht</option><option value="full">Vollbeladung</option><option value="none">Nicht laden</option></select>
               <label for="orderReverse">Wenden</label>
-              <select id="orderReverse"><option value="classic">Lok voraus</option><option value="backwards">Rueckwaerts / schieben</option></select>
-              <button type="submit">Auftrag uebernehmen</button>
+              <select id="orderReverse"><option value="classic">Lok voraus</option><option value="backwards">Rückwärts / schieben</option></select>
+              <button type="submit">Auftrag übernehmen</button>
             </form>
           </section>
 
@@ -228,25 +228,25 @@
         <button id="previewSignalDirection" type="button" title="Beide Richtungen, Einweg, Einweg umgekehrt" hidden>Richtung</button><button id="previewSignalType" type="button" title="Block- oder Pfadsignal" hidden>Typ</button><button id="previewLoopSide" type="button" title="Ausweichgleis auf die andere Seite legen" hidden>Seite wechseln</button>
         <button id="confirmBuild">Bauen</button><button id="cancelBuild">Abbrechen</button>
       </div>
-      <section id="puzzleHead" class="puzzle-head" aria-label="Raetsel" hidden>
+      <section id="puzzleHead" class="puzzle-head" aria-label="Rätsel" hidden>
         <div class="puzzle-row">
-          <button id="puzzleMenu" type="button" title="Raetselliste" aria-label="Raetselliste">&#9776;</button>
+          <button id="puzzleMenu" type="button" title="Rätselliste" aria-label="Rätselliste">&#9776;</button>
           <button id="puzzleTitle" type="button" title="Aufgabe ein- oder ausblenden"><strong id="puzzleName"></strong><span id="puzzleGoal"></span></button>
           <button id="puzzleHint" type="button" aria-pressed="false">Tipp</button>
-          <button id="puzzleBlocks" type="button" title="Signalbloecke einfaerben" aria-label="Signalbloecke einfaerben" aria-pressed="true">#</button>
+          <button id="puzzleBlocks" type="button" title="Signalblöcke einfärben" aria-label="Signalblöcke einfärben" aria-pressed="true">#</button>
           <button id="puzzleFit" type="button" title="Gesamte Karte" aria-label="Gesamte Karte">&#x26F6;</button>
         </div>
         <div id="puzzleMeter" class="puzzle-meter"><span id="puzzleTrack"></span><span id="puzzleSignals"></span><span id="puzzleBest" class="puzzle-stars"></span></div>
         <div id="puzzleTrains" class="puzzle-trains" hidden></div>
         <p id="puzzleText"></p>
       </section>
-      <section id="puzzleBar" class="puzzle-bar" aria-label="Raetsel bedienen" hidden>
+      <section id="puzzleBar" class="puzzle-bar" aria-label="Rätsel bedienen" hidden>
         <div id="puzzleSignalType" class="puzzle-types" role="group" aria-label="Signaltyp" hidden><button type="button" data-signal-type="block">Blocksignal</button><button type="button" data-signal-type="path">Pfadsignal</button></div>
         <div id="puzzleBuild" class="puzzle-buttons">
           <button type="button" data-puzzle-tool="rail"><span class="icon rail" aria-hidden="true"></span>Gleis</button>
           <button type="button" data-puzzle-tool="signal"><span class="icon signal" aria-hidden="true"></span>Signal</button>
           <button type="button" data-puzzle-tool="bulldoze"><span class="icon bulldoze" aria-hidden="true"></span>Weg</button>
-          <button id="puzzleUndo" type="button" title="Rueckgaengig" aria-label="Rueckgaengig"><span class="glyph" aria-hidden="true">&#8630;</span>Zurueck</button>
+          <button id="puzzleUndo" type="button" title="Rückgängig" aria-label="Rückgängig"><span class="glyph" aria-hidden="true">&#8630;</span>Zurück</button>
           <button id="puzzleClear" type="button" title="Alles entfernen"><span class="glyph" aria-hidden="true">&#8634;</span>Leeren</button>
           <button id="puzzleStart" type="button" class="primary"><span class="glyph" aria-hidden="true">&#9654;</span>Start</button>
         </div>
@@ -257,14 +257,14 @@
         </div>
         <div id="puzzleResult" class="puzzle-result" role="status" hidden>
           <strong id="puzzleResultTitle"></strong><div id="puzzleResultText"></div>
-          <div class="puzzle-buttons"><button id="puzzleRebuild" type="button">Umbauen</button><button id="puzzleNext" type="button" class="primary">Naechstes Raetsel</button></div>
+          <div class="puzzle-buttons"><button id="puzzleRebuild" type="button">Umbauen</button><button id="puzzleNext" type="button" class="primary">Nächstes Rätsel</button></div>
         </div>
       </section>
     </main>
 
     <dialog id="coordinateDialog" aria-labelledby="coordinateTitle">
       <form id="coordinateForm" class="coordinate-form">
-        <div class="dialog-head"><h2 id="coordinateTitle">Koordinaten</h2><button id="closeCoordinates" type="button" title="Schliessen" aria-label="Schliessen">&#215;</button></div>
+        <div class="dialog-head"><h2 id="coordinateTitle">Koordinaten</h2><button id="closeCoordinates" type="button" title="Schließen" aria-label="Schließen">&#215;</button></div>
         <label><span id="coordinateXLabel">X</span><input id="coordinateX" type="number" min="0" step="1" required></label>
         <label><span id="coordinateYLabel">Y</span><input id="coordinateY" type="number" min="0" step="1" required></label>
         <button id="jumpCoordinates" type="submit"><img src="src/assets/icons/locate-fixed.svg" width="18" height="18" alt=""> Anzeigen</button>
@@ -272,12 +272,12 @@
     </dialog>
     <dialog id="worldDialog" aria-labelledby="worldTitle">
       <form id="worldForm" class="world-form">
-        <div class="dialog-head"><h2 id="worldTitle">Neue Welt / Kartengroesse</h2><button id="closeWorld" type="button" aria-label="Schliessen" title="Schliessen">&#215;</button></div>
+        <div class="dialog-head"><h2 id="worldTitle">Neue Welt / Kartengröße</h2><button id="closeWorld" type="button" aria-label="Schließen" title="Schließen">&#215;</button></div>
         <output id="currentMapSize"></output>
-        <label for="mapSize">Kartengroesse</label>
-        <select id="mapSize"><option value="34x26">Klein: 34 x 26</option><option value="64x48">Mittel: 64 x 48</option><option value="96x72">Gross: 96 x 72</option><option value="128x96">Sehr gross: 128 x 96</option></select>
+        <label for="mapSize">Kartengröße</label>
+        <select id="mapSize"><option value="34x26">Klein: 34 x 26</option><option value="64x48">Mittel: 64 x 48</option><option value="96x72">Groß: 96 x 72</option><option value="128x96">Sehr groß: 128 x 96</option></select>
         <label for="landscapeStyle">Landschaft (neue Welt)</label>
-        <select id="landscapeStyle"><option value="mixed">Binnenland</option><option value="lakes">Seenplatte</option><option value="coast">Kuestenland</option><option value="river">Flussland</option></select>
+        <select id="landscapeStyle"><option value="mixed">Binnenland</option><option value="lakes">Seenplatte</option><option value="coast">Küstenland</option><option value="river">Flussland</option></select>
         <label for="landscapeSeed">Seed (neue Welt)</label>
         <div class="seed-row"><input id="landscapeSeed" type="text" maxlength="64" autocomplete="off" spellcheck="false"><button id="randomLandscape" type="button" aria-label="Neue Zufallslandschaft" title="Neue Zufallslandschaft">&#8635;</button></div>
         <canvas id="landscapePreview" width="384" height="216" aria-label="Landschaftsvorschau"></canvas>
@@ -288,24 +288,24 @@
       </form>
     </dialog>
     <dialog id="taskDialog" aria-labelledby="taskTitle">
-      <div class="dialog-head"><h2 id="taskTitle">Aufgaben</h2><button id="closeTasks" type="button" aria-label="Schliessen" title="Schliessen">&#215;</button></div>
-      <p id="taskIntro">Optional: zehn Aufgaben, die nacheinander freigeschaltet werden und schwieriger werden. Jede bringt eine Praemie. Fortschritt zaehlt ab dem Start der jeweiligen Aufgabe. Ohne Aufgaben bleibt es beim freien Bauen.</p>
+      <div class="dialog-head"><h2 id="taskTitle">Aufgaben</h2><button id="closeTasks" type="button" aria-label="Schließen" title="Schließen">&#215;</button></div>
+      <p id="taskIntro">Optional: zehn Aufgaben, die nacheinander freigeschaltet werden und schwieriger werden. Jede bringt eine Prämie. Fortschritt zählt ab dem Start der jeweiligen Aufgabe. Ohne Aufgaben bleibt es beim freien Bauen.</p>
       <ol id="taskList" class="task-list"></ol>
       <div class="task-actions">
         <button id="startTasks" type="button">Aufgaben starten</button>
-        <button id="skipTask" type="button" hidden>Aktuelle Aufgabe ueberspringen</button>
+        <button id="skipTask" type="button" hidden>Aktuelle Aufgabe überspringen</button>
         <button id="stopTasks" type="button" hidden>Aufgaben beenden (freies Bauen)</button>
       </div>
     </dialog>
     <dialog id="puzzleDialog" aria-labelledby="puzzleDialogTitle">
-      <div class="dialog-head"><h2 id="puzzleDialogTitle">Raetsel</h2><button id="closePuzzles" type="button" aria-label="Schliessen" title="Schliessen">&#215;</button></div>
-      <p>Bringe die Fracht mit mehreren Zuegen ans Ziel, mit knappem Gleis und wenigen Signalen, ohne dass sich die Zuege blockieren. <output id="puzzleTotal"></output></p>
+      <div class="dialog-head"><h2 id="puzzleDialogTitle">Rätsel</h2><button id="closePuzzles" type="button" aria-label="Schließen" title="Schließen">&#215;</button></div>
+      <p>Bringe die Fracht mit mehreren Zügen ans Ziel, mit knappem Gleis und wenigen Signalen, ohne dass sich die Züge blockieren. <output id="puzzleTotal"></output></p>
       <ol id="puzzleList" class="puzzle-list"></ol>
-      <button id="puzzleLeave" type="button" hidden>Zurueck zur freien Welt</button>
-      <a class="help-inline" href="help.html#raetsel" target="_blank" rel="noopener">Hilfe zu den Raetseln</a>
+      <button id="puzzleLeave" type="button" hidden>Zurück zur freien Welt</button>
+      <a class="help-inline" href="help.html#raetsel" target="_blank" rel="noopener">Hilfe zu den Rätseln</a>
     </dialog>
     <dialog id="townDialog" aria-labelledby="townListTitle">
-      <div class="dialog-head"><h2 id="townListTitle">Staedte</h2><button id="closeTowns" aria-label="Schliessen" title="Schliessen">&#215;</button></div>
+      <div class="dialog-head"><h2 id="townListTitle">Städte</h2><button id="closeTowns" aria-label="Schließen" title="Schließen">&#215;</button></div>
       <table class="town-table"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Zuwachs zuletzt</th></tr></thead><tbody id="townListRows"></tbody></table>
     </dialog>
     <script src="src/vendor/three-0.164.1.min.js"></script>

@@ -92,7 +92,7 @@ function colors(buffer) {
       await page.locator('#orderWagons').fill('2');
       await page.locator('#orderLoad').selectOption('full');
       await page.locator('#orderReverse').selectOption('backwards');
-      await page.getByRole('button',{name:'Auftrag uebernehmen'}).click();
+      await page.getByRole('button',{name:'Auftrag übernehmen'}).click();
       assert.equal(await page.evaluate(()=>game.vehicles[0].carCount),3);
       await page.locator('#toggleVehicle').click();
       await page.evaluate(()=>{updateVehicles(0.5);saveGame(true);

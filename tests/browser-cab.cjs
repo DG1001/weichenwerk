@@ -18,7 +18,7 @@ function pixels(buffer){const p=PNG.sync.read(buffer),colors=new Set();let groun
     for(const p of path)getTile(p.x,p.y).build='rail';
     for(let x=11;x<=17;x++)Object.assign(getTile(x,12),{bridge:{axis:'x',start:11,end:17},links:3,terrain:x===11||x===17?'grass':'water'});
     for(let x=3;x<=29;x++)getTile(x,23).build='road';
-    game.stations=[{x:3,y:12,kind:'rail'},{x:29,y:20,kind:'rail'},{x:3,y:23,kind:'road'},{x:29,y:23,kind:'road'}].map((s,id)=>({...s,id,name:['Westhafen','Oststadt','Norddepot','Sueddepot'][id],produces:['goods'],accepts:['goods'],waiting:{goods:80,passengers:0,coal:0,grain:0},delivered:0}));
+    game.stations=[{x:3,y:12,kind:'rail'},{x:29,y:20,kind:'rail'},{x:3,y:23,kind:'road'},{x:29,y:23,kind:'road'}].map((s,id)=>({...s,id,name:['Westhafen','Oststadt','Norddepot','Süddepot'][id],produces:['goods'],accepts:['goods'],waiting:{goods:80,passengers:0,coal:0,grain:0},delivered:0}));
     game.stations.forEach(s=>Object.assign(getTile(s.x,s.y),{station:s.id,build:s.kind==='rail'?'stationRail':'stationRoad'}));
     // Scenery gives the low camera real foreground and distance references.
     for(let x=7;x<=27;x+=3){getTile(x,10).terrain='forest';getTile(x,14).terrain='forest';}

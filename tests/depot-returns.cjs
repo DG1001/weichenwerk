@@ -16,7 +16,7 @@ const a=carrier(0,70),b=carrier(1,80);game.vehicles=[a,b];game.nextVehicleId=2;s
 const savedCash=game.cash,delivered=s.delivered;
 assert.ok(unloadForDepot(a));assert.ok(unloadForDepot(b));assert.equal(a.load,0);assert.equal(b.load,0);assert.equal(s.waiting.goods,420);assert.equal(s.returnedCargo.goods,150);
 assert.equal(stationWaitingAmount(s,'goods'),570);assert.equal(game.cash,savedCash);assert.equal(s.delivered,delivered);assert.equal(a.profit,0);assert.equal(b.profit,0);
-assert.match(waitingSummary(s),/570 Waren.*150 Rueckgabe/);
+assert.match(waitingSummary(s),/570 Waren.*150 Rückgabe/);
 const save=JSON.stringify(createSave());restoreSave(save);assert.equal(game.stations[0].returnedCargo.goods,150);
 for(const badValue of [null,[],{unknown:1},{goods:-1},{goods:1.5},{goods:1e9+1}]){const bad=JSON.parse(save);bad.state.stations[0].returnedCargo=badValue;assert.throws(()=>decodeSave(JSON.stringify(bad)));}
 const station=game.stations[0],v=game.vehicles[0];assert.ok(applyVehicleOrder(v,{target:1,cargo:'goods',wagons:1,loadMode:'available',reverseMode:'classic'}));

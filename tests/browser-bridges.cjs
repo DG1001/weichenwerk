@@ -29,7 +29,7 @@ function pixels(buffer){const p=PNG.sync.read(buffer),s=new Set();for(let i=0;i<
    const previewColors=pixels(await canvas.screenshot({path:`artifacts/bridge-preview-${viewport.width}.png`}));
    await page.locator('#cancelBuild').click();assert.equal(await page.evaluate(()=>game.cash),cash);
    await drag(8);await page.locator('#confirmBuild').click();assert.equal(await page.evaluate(()=>game.cash),cash-9240);
-   await page.getByRole('button',{name:'Strasse',exact:true}).click();await drag(16);await page.locator('#confirmBuild').click();
+   await page.getByRole('button',{name:'Straße',exact:true}).click();await drag(16);await page.locator('#confirmBuild').click();
    assert.equal(await page.evaluate(()=>game.map.flat().filter(t=>t.bridge).length),14);
    const fixture=await page.evaluate(()=>{
     document.getElementById('routeMode').value='avoid';

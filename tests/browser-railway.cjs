@@ -60,7 +60,7 @@ const { pathToFileURL } = require('node:url');
       await page.waitForFunction(()=>three.ready&&game.vehicles.length===2);
       assert.equal(await page.evaluate(()=>game.map.flat().filter(tile=>tile.signal).length),6);
       assert.ok(await page.evaluate(()=>trafficStateValid(game)));
-      await page.getByRole('button',{name:'Signalbloecke',exact:true}).click();
+      await page.getByRole('button',{name:'Signalblöcke',exact:true}).click();
       await page.locator('#threeViewport canvas').scrollIntoViewIfNeeded();
       await page.locator('#threeViewport canvas').screenshot({path:`artifacts/signals-blocks-${viewport.width}.png`});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

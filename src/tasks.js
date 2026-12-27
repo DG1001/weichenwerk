@@ -19,23 +19,23 @@ function sharedTrackPair(tiles) {
 const TASKS = [
   { id: "first-line", title: "Erste Bahnlinie", text: "Baue zwei Bahnstationen, verbinde sie mit Schiene und kaufe einen Zug.", reward: 10000, help: "start",
     progress: () => ({ value: Math.min(1, taskCount((v) => v.type === "train")), target: 1 }) },
-  { id: "passengers", title: "Fahrgaeste", text: "Befoerdere 100 Passagiere zwischen Staedten.", reward: 15000, help: "start",
+  { id: "passengers", title: "Fahrgäste", text: "Befördere 100 Passagiere zwischen Städten.", reward: 15000, help: "start",
     progress: () => ({ value: deliveredSince(["passengers"]), target: 100 }) },
-  { id: "raw-materials", title: "Rohstoffe fuer die Fabrik", text: "Liefere 150 Einheiten Kohle oder Getreide an eine Fabrik.", reward: 20000, help: "start",
+  { id: "raw-materials", title: "Rohstoffe für die Fabrik", text: "Liefere 150 Einheiten Kohle oder Getreide an eine Fabrik.", reward: 20000, help: "start",
     progress: () => ({ value: deliveredSince(["coal", "grain"]), target: 150 }) },
   { id: "goods", title: "Waren in die Stadt", text: "Liefere 100 Einheiten Waren aus der Fabrik in eine Stadt.", reward: 25000, help: "staedte",
     progress: () => ({ value: deliveredSince(["goods"]), target: 100 }) },
-  { id: "signals", title: "Mehrere Zuege", text: "Betreibe 3 Zuege und teile die Strecken mit mindestens 4 Signalen in Bloecke.", reward: 25000, help: "signale",
+  { id: "signals", title: "Mehrere Züge", text: "Betreibe 3 Züge und teile die Strecken mit mindestens 4 Signalen in Blöcke.", reward: 25000, help: "signale",
     progress: () => ({ value: Math.min(3, taskCount((v) => v.type === "train")) + Math.min(4, mapUiTotals().signals), target: 7 }) },
-  { id: "bridge", title: "Ueber das Wasser", text: "Baue eine Bruecke ueber Wasser, fuer die Bahn oder eine Strasse.", reward: 20000, help: "bruecken",
+  { id: "bridge", title: "Über das Wasser", text: "Baue eine Brücke über Wasser, für die Bahn oder eine Straße.", reward: 20000, help: "bruecken",
     progress: () => ({ value: Math.min(1, mapUiTotals().bridges), target: 1 }) },
-  { id: "two-way", title: "Gegenverkehr", text: "Zwei Zuege fahren auf einer gemeinsamen Strecke (mindestens 8 gleiche Gleisfelder) und liefern zusammen 200 Einheiten. Tipp: Ausweichgleis.", reward: 30000, help: "ausweichgleis",
+  { id: "two-way", title: "Gegenverkehr", text: "Zwei Züge fahren auf einer gemeinsamen Strecke (mindestens 8 gleiche Gleisfelder) und liefern zusammen 200 Einheiten. Tipp: Ausweichgleis.", reward: 30000, help: "ausweichgleis",
     progress: () => ({ value: sharedTrackPair(8) ? deliveredSince(Object.keys(cargoMeta)) : 0, target: 200 }) },
-  { id: "town-growth", title: "Wachsende Stadt", text: "Lass eine Stadt um 50 Einwohner wachsen. Staedte wachsen mit Personenverkehr und Warenlieferungen.", reward: 30000, help: "staedte",
+  { id: "town-growth", title: "Wachsende Stadt", text: "Lass eine Stadt um 50 Einwohner wachsen. Städte wachsen mit Personenverkehr und Warenlieferungen.", reward: 30000, help: "staedte",
     progress: () => ({ value: Math.max(0, ...game.towns.map((t) => t.population - (game.tasks.baseline.populations[t.id] ?? t.population))), target: 50 }) },
   { id: "network", title: "Verkehrsnetz", text: "Betreibe 8 Fahrzeuge und 6 Stationen.", reward: 40000, help: "fahrzeuge",
     progress: () => ({ value: Math.min(8, game.vehicles.length) + Math.min(6, game.stations.filter((s) => !s.closed).length), target: 14 }) },
-  { id: "company", title: "Grossunternehmen", text: "Erreiche einen Firmenwert von $750,000.", reward: 50000, help: "fahrzeuge",
+  { id: "company", title: "Großunternehmen", text: "Erreiche einen Firmenwert von $750,000.", reward: 50000, help: "fahrzeuge",
     progress: () => ({ value: Math.max(0, Math.floor(companyValue())), target: 750000 }) },
 ];
 
@@ -76,9 +76,9 @@ function advanceTask(completed) {
   if (completed) {
     earn(task.reward);
     game.tasks.done.push(task.id);
-    log(`Aufgabe erfuellt: ${task.title}. Praemie ${money(task.reward)}.`);
-    flash(`Aufgabe erfuellt: ${task.title} (+${money(task.reward)})`);
-  } else log(`Aufgabe uebersprungen: ${task.title}.`);
+    log(`Aufgabe erfüllt: ${task.title}. Prämie ${money(task.reward)}.`);
+    flash(`Aufgabe erfüllt: ${task.title} (+${money(task.reward)})`);
+  } else log(`Aufgabe übersprungen: ${task.title}.`);
   game.tasks.index += 1;
   game.tasks.baseline = taskBaseline();
   if (!currentTask()) log("Alle Aufgaben abgeschlossen. Weiter im freien Spiel.");
@@ -120,8 +120,8 @@ function renderTaskDialog() {
     const item = document.createElement("li"), title = document.createElement("strong"), text = document.createElement("span");
     const state = !active ? "open" : game.tasks.done.includes(task.id) ? "done" : i < index ? "skipped" : i === index ? "current" : "locked";
     item.className = "task-item " + state;
-    title.textContent = task.title + (state === "done" ? " - erfuellt" : state === "skipped" ? " - uebersprungen" : "");
-    text.textContent = `${task.text} Praemie ${money(task.reward)}.`;
+    title.textContent = task.title + (state === "done" ? " - erfüllt" : state === "skipped" ? " - übersprungen" : "");
+    text.textContent = `${task.text} Prämie ${money(task.reward)}.`;
     item.append(title, text);
     if (state === "current") {
       const progress = taskProgress(task), bar = document.createElement("progress");
