@@ -8,7 +8,7 @@ Entwicklungsverlauf, neueste Einträge zuerst. Spielregeln: [fachlich.md](fachli
 - **Editor und Teilen-Link:** eigene Rätsel am Handy bauen, selbst lösen, als Link verschicken. Das ganze Rätsel steckt im Link hinter dem `#`, daher kein Server und kein Konto. Teilen geht erst nach eigener Lösung: So ist jedes geteilte Rätsel lösbar, und der Bau des Autors setzt die Sterne.
 - **Sieben neue Rätsel** (9 bis 15), wieder durch Simulation abgestimmt, mit geprüfter Drei-Sterne-Lösung und je ein bis drei scheiternden Bauten. Verworfen: eine einfache Kreuzung mit zwei Zügen (löst sich ohne Signale) und ein kurzer mit einem langen Zug (kein Unterschied zu Rätsel 3).
 - Beim Testen gefunden und behoben: Nach dem Lösen ließ sich das Budget nicht mehr unter die eigene Lösung senken (Meldung "Sterne sind ungültig").
-- Tests: TESTERGEBNIS
+- Tests: alle 19 Tests ohne Browser bestehen. Browser: `editor` und `puzzles` (je vier Bildschirmgrößen), `help`, `layout`, `tasks`, `signal-controls`, `startup`, `graphics`, `pbs`, `railway`, `cab`, `mouse-pan`, `pwa`, `depot-returns`, `touch`, `towns`, `physics`, `curves`, `assets` bestehen. `browser`, `bridges`, `construction`, `coordinates` und `landscape` laufen im Container in Screenshot-Zeitlimits (Software-WebGL), geben also keine Aussage.
 - Offen: Editor und Teilen auf echten Handys, besonders das Teilen-Menü und Links aus Messengern in die installierte App.
 
 ## 2026-12-27 - Gleisrätsel, Bedienung am Handy
