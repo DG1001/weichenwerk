@@ -23,6 +23,9 @@ Alle Dateien sind klassische Skripte ohne Module und teilen einen globalen Guelt
 8. `game.js`: Kern mit `config`, `game`, Karte, Routensuche, Fahrzeugen, Fracht, Monatsabrechnung, Renderer (`three`), UI, Eingabe und `frame`-Schleife; endet mit `init();`
 9. `management.js`: Spielstaende, Import/Export, Welt-Dialog, Fahrzeugliste und Auftraege; endet mit `initManagement();`
 
+10. `tasks.js`: Aufgaben-Modus; endet mit `initTasks();`
+11. `puzzles.js`: Raetsel-Modus; endet mit `initPuzzles();`
+
 Top-Level-Code darf keine Funktionen aus spaeter geladenen Dateien aufrufen.
 
 ## Spielstaende und Kompatibilitaet
@@ -60,6 +63,15 @@ Bis 980 px Breite (`styles.css`, letzter Block) gilt ein Handy-Layout ohne JavaS
 - Signal-Kurzwahl in der Bauvorschau: `#previewSignalDirection` und `#previewSignalType` (`construction.js`) aendern dieselben Panel-Eingaben (`#signalBothDirections`, `signalPlacement.reversed`, `#signalType`) und rufen `refreshSignalPlacement`; sichtbar nur bei `construction.action === "signal"`.
 - Die fruehere Koordinaten-Box auf der Karte ist entfernt; der Dialog wird ueber `#openCoordinates` im Panel geoeffnet. `mapCoordinates` (letztes Feld, Sprungziel) bleibt fuer Vorbelegung und Markierung erhalten.
 
+## Raetsel-Modus
+
+- `src/puzzles.js`: Liste `PUZZLES` (Karte als Textzeilen, Bahnhoefe, vorgegebenes Gleis als Eckpunkte, Zuege, Budget, Sterne, Text, Tipp) und Zustand `puzzle` (`level`, `phase` = `build`/`run`/`won`/`failed`, `trains`, `undo`, `backup`). Neue Raetsel brauchen eine Drei-Sterne-Loesung in `tests/puzzles.cjs`.
+- **Freie Welt:** `openPuzzle` speichert sie, parkt alle `game`-Felder, Kartengroesse und Kamera als Referenzen in `puzzle.backup` und legt neue Objekte an; `leavePuzzle` setzt sie zurueck. `saveGame` tut nichts, solange `puzzleActive()` gilt (Autosave, `pagehide`). Das Spielstandformat ist unveraendert; Raetselkarten (z. B. 11 x 13) waeren dort zu klein.
+- **Eigener Speicher:** localStorage `libre-transport-puzzles-v1` mit `solved` (Sterne, Gleise, Zeit) und `layouts` (`[x, y, links, signalcode]`). `applyPuzzleLayout` prueft Felder, Verbindungen, Signale und Budget und verwirft Ungueltiges.
+- **Eingriffe in andere Dateien** (jeweils mit `typeof`-Schutz, da Tests nur einen Teil der Dateien laden): `update` ruft `updatePuzzle`; `previewConstruction`/`finishConstruction` rufen `tracePuzzle`/`finishPuzzleDrawing`; `drawingTool()` entscheidet fuer Maus und Touch, ob ein Finger zeichnet; `onCanvasClick` setzt Signale; `updateUi` ruft `updatePuzzleUi`. Gebaut wird weiter mit `confirmConstruction` und seiner Pruefung.
+- **Simulation:** feste Schritte von 0,04 s aus einem Restzeit-Zaehler, daher unabhaengig von Bildrate und Tempo. Keine Frachtproduktion, Monatsabrechnung oder Stadtwachstum. `puzzleBlockers` vergleicht die naechsten Belegungen eines wartenden Zuges mit denen der anderen.
+- **Oberflaeche:** `body[data-mode="puzzle"]` blendet Leiste und Panels aus. `#puzzleHead`/`#puzzleBar` liegen oben/unten, im Handy-Querformat links/rechts. `fitPuzzleCamera` misst beide und passt die Karte in den freien Bereich ein; bei breiter Flaeche dreht es die hochformatigen Karten um 90 Grad. `#puzzleLabels` sind HTML-Schilder, je Frame projiziert.
+
 ## Aufgaben-Modus
 
 - `src/tasks.js` (nach `management.js` geladen, endet mit `initTasks();`): Liste `TASKS` mit `id`, Text, Praemie, Hilfe-Anker und `progress()` -> `{value, target}`.
@@ -70,6 +82,7 @@ Bis 980 px Breite (`styles.css`, letzter Block) gilt ein Handy-Layout ohne JavaS
 ## Leistung
 
 - `updateUi` laeuft jedes Frame. Kartenweite Werte (Signale, Bloecke, Infrastrukturwert) liefert `mapUiTotals()`, neu berechnet nur wenn `traffic.revision` (erhoeht durch `mark3dDirty`) oder das Kartenobjekt wechselt. Jeder Code, der Felder aendert, muss `mark3dDirty()` aufrufen. Gemessen auf 128 x 96: 3,27 ms -> 0,10 ms pro Frame. `setText` schreibt DOM-Texte nur bei Aenderung.
+- `heldClaims` (`railway.js`) merkt sich je Zug die aktuelle Belegung, bis er sich bewegt, seine Reservierung wechselt oder das Netz sich aendert. `railSafePosition` laesst die Intervallsuche aus, wenn ein Zug schon an seiner Grenze steht. Zusammen halbiert das die Rechenzeit bei mehreren wartenden Zuegen (`tests/puzzles.cjs`: 40 s auf 21 s CPU).
 - Grafikstufen `graphicsModes` (`game.js`): Pixeldichte-Obergrenze 2 / 1,5 / 1 und optional `frameMs: 30` (die `frame`-Schleife ueberspringt Frames, `delta` waechst entsprechend, die Simulation bleibt zeitgleich). Gespeichert in localStorage `libre-transport-graphics`; Vorgabe per `(pointer: coarse)`.
 - Keine Schattenberechnung: Schatten sind instanzierte Kreisflaechen; Gelaende, Baeume und Felder sind gebuendelt bzw. instanziert.
 
@@ -132,7 +145,7 @@ sudo env PATH="$PATH" npx playwright install-deps chromium
 
 Browser: unter Windows der feste Chrome-Pfad, sonst `$CHROME_PATH` oder Playwrights Chromium. Die Tests blockieren alle http(s)-Abrufe, pruefen Desktop- und Mobilbreiten mit Pixelchecks und schreiben Screenshots nach `artifacts/` (gitignored). Touch wird ueber CDP `Input.dispatchTouchEvent` mit mehreren Fingern simuliert.
 
-**Testumgebung XaresAICoder-Container:** Ohne GPU rendert Chromium WebGL in Software auf einer geteilten CPU. Gemessen: ca. 2 s pro Frame auf der Standardkarte, ca. 23 s auf 128 x 96. Browser-Tests dauern daher Minuten; `browser-construction`, `browser-coordinates` und `browser-landscape` (grosse Karten) laufen in Playwright-Timeouts. Das ist ein Umgebungsproblem, kein Spielfehler. Zeitabhaengige Testlogik muss unabhaengig von der Bildrate sein (z. B. CDP-`timestamp`).
+**Testumgebung XaresAICoder-Container:** Zwei CPU-Kerne (`/sys/fs/cgroup/cpu.max`), daher hoechstens zwei Tests gleichzeitig. Ohne GPU rendert Chromium WebGL in Software auf einer geteilten CPU. Gemessen: ca. 2 s pro Frame auf der Standardkarte, ca. 23 s auf 128 x 96. Browser-Tests dauern daher Minuten; `browser-construction`, `browser-coordinates` und `browser-landscape` (grosse Karten) laufen in Playwright-Timeouts. Das ist ein Umgebungsproblem, kein Spielfehler. Zeitabhaengige Testlogik muss unabhaengig von der Bildrate sein (z. B. CDP-`timestamp`).
 
 ### Testliste
 
@@ -147,6 +160,8 @@ Browser: unter Windows der feste Chrome-Pfad, sonst `$CHROME_PATH` oder Playwrig
 `node tests/passing-loop.cjs` baut ein Ausweichgleis von Hand (wie in der Hilfe) und mit dem Werkzeug und laesst jeweils zwei Zuege gegeneinander pendeln: beide kreuzen sich wiederholt ohne Blockade, jede Richtung auf ihrem Gleis. Dazu Kosten, Seitenwahl und Ablehnung ungeeigneter Abschnitte.
 `node tests/tasks.cjs` prueft den Aufgaben-Modus: standardmaessig aus, Fortschritt erst ab Aufgabenstart, Praemie einmalig, Ueberspringen und Beenden, Stadtwachstum je Stadt, gemeinsame Strecke zweier Zuege, Spielstaende mit und ohne Aufgaben, Abweisung fehlerhafter Daten.
 `node tests/browser-tasks.cjs` prueft die Aufgaben-Oberflaeche hoch, quer und am Desktop.
+`node tests/puzzles.cjs` loest alle acht Raetsel mit den echten Baufunktionen und drei Sternen, prueft dass naheliegende falsche Loesungen blockieren und der Grund genannt wird, dazu Budget, vorgegebenes Gleis, Entfernen, Rueckgaengig, gespeicherte Bauten, Unabhaengigkeit von der Bildrate und die unveraenderte freie Welt. Mit einer Raetsel-ID (z. B. `vier`) laeuft nur dieses.
+`node tests/browser-puzzles.cjs` prueft den Raetsel-Modus mit echten Touch-/Mausgesten auf 390 x 844, 320 x 568, 844 x 390 und 1440 x 900 (einzeln per Argument, z. B. `390x844`): jede Karte passt zwischen die Bedienelemente, Knoepfe ab 44 px Hoehe, Zeichnen, Entfernen, Signale, Blockade, Loesung, Rueckkehr. Gerendert wird nur fuer Screenshots.
 `node tests/browser-graphics.cjs` prueft die Grafikstufen bei dreifacher Geraete-Pixeldichte: Vorgabe Handy/Desktop, Pixeldichte je Stufe, hoechstens 30 Bilder/s bei Akku sparen, Wahl bleibt nach Neuladen.
 `node tests/browser-pwa.cjs` startet einen lokalen Server auf `127.0.0.1` und prueft Manifest und Icons, dass jede von den Seiten geladene Datei vorab gespeichert wird, dass der Service Worker die Seite uebernimmt, Spiel und Hilfe offline laden und der Start als Datei unberuehrt bleibt.
 `node tests/browser-help.cjs` prueft die Spielhilfe: offline, Inhaltsverzeichnis und Abschnitte, gezeichnete Schemabilder, kein Ueberlauf auf Handy/Desktop, Hilfe-Knopf in der Leiste (hoch, quer, Desktop) und Links bei den Werkzeugoptionen.

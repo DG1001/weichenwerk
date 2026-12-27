@@ -60,6 +60,7 @@
         <a href="#signale">Signale</a>
         <a href="#pfadsignale">Block oder Pfad?</a>
         <a href="#ausweichgleis">Ausweichgleis</a>
+        <a href="#raetsel">Raetsel</a>
         <a href="#aufgaben">Aufgaben</a>
         <a href="#fahrzeuge">Fahrzeuge</a>
         <a href="#staedte">Staedte</a>
@@ -309,6 +310,41 @@
         </ul>
         <p class="warn">Typische Fehler: <b>Keine Signale</b> &ndash; die ganze Strecke ist ein Block, ein zweiter Zug kann gar nicht erst starten. <b>Nur ein Signal je Gleis</b> &ndash; beide Zuege fahren ein und warten fuer immer aufeinander. Es braucht alle vier.</p>
         <p class="tip">Laengere Strecken: einfach mehrere Ausweichgleise hintereinander bauen. Fuer viel Verkehr lohnt sich ein durchgehendes zweites Gleis mit Einwegsignalen in Gegenrichtung.</p>
+      </section>
+
+      <section id="raetsel">
+        <h2>Raetsel</h2>
+        <p>Der Knopf <b>Raetsel</b> oben rechts oeffnet acht kleine Karten. Die Zuege sind vorgegeben, Gleise und Signale knapp. Jeder Zug muss seine Ladungen abliefern, ohne dass sich die Zuege blockieren. Deine freie Welt wird vorher gespeichert und wartet unveraendert.</p>
+        <h3>Bauen</h3>
+        <ul>
+          <li><b>Gleis:</b> Feld fuer Feld mit dem Finger (oder der Maus) ziehen. Zurueckziehen kuerzt. Loslassen baut sofort.</li>
+          <li><b>Signal:</b> Gleis antippen. Jedes weitere Antippen schaltet um: eine Richtung, Gegenrichtung, beide Richtungen, weg. Ab Raetsel 4 gibt es auch Pfadsignale (tuerkise Pfeile).</li>
+          <li><b>Weg:</b> antippen oder darueberziehen. <b>Zurueck</b> nimmt den letzten Schritt zurueck, <b>Leeren</b> alles.</li>
+          <li><b>#</b> faerbt die Signalbloecke ein: Gleiche Farbe heisst, dort darf mit Blocksignalen nur ein Zug sein.</li>
+        </ul>
+        <p>Mit <b>Start</b> fahren alle Zuege los. Zusammenstoesse gibt es nicht: Zuege bleiben stehen, wenn der Weg belegt ist. Stehen alle, meldet das Spiel eine <b>Blockade</b> und sagt, welcher Zug auf welchen wartet.</p>
+        <h3>So denkt man ein Raetsel durch</h3>
+        <figure>
+          <svg viewBox="0 0 600 170" role="img" aria-label="Zug 1 wartet im Ausweichgleis vor einem Pfadsignal, bis Zug 2 den Bahnsteig verlassen hat">
+            <rect x="0" y="0" width="600" height="170" fill="var(--land)" rx="6"/>
+            <line x1="20" y1="70" x2="560" y2="70" stroke="var(--track)" stroke-width="5"/>
+            <path d="M120 70 V116 H330 V70" fill="none" stroke="var(--track)" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="486" y="52" width="94" height="9" fill="var(--red)"/>
+            <g><line x1="306" y1="70" x2="306" y2="50" stroke="var(--ink)" stroke-width="3"/><rect x="296" y="30" width="20" height="20" rx="3" fill="var(--pbs)" stroke="var(--ink)" stroke-width="2"/><circle cx="306" cy="40" r="5" fill="var(--red)"/></g>
+            <g><rect x="258" y="61" width="34" height="18" rx="4" fill="var(--red)"/><rect x="220" y="62" width="34" height="16" rx="3" fill="#9b6b5a"/><text x="250" y="50" class="label">1</text></g>
+            <g><rect x="492" y="61" width="34" height="18" rx="4" fill="#3b6fb6"/><rect x="530" y="62" width="34" height="16" rx="3" fill="#6f8fb9"/><text x="520" y="42" class="label">2</text></g>
+            <path d="M476 92 H352" stroke="#3b6fb6" stroke-width="4" stroke-dasharray="8 6"/><path d="M356 84 l-14 8 14 8z" fill="#3b6fb6"/>
+            <text x="136" y="150" class="small">1 wartet, bis der Bahnsteig frei ist</text>
+          </svg>
+          <figcaption>Ein Blocksignal liesse Zug 1 auf die freie Strecke. Dort stuende er Zug 2 im Weg, der heraus will. Das Pfadsignal laesst ihn erst los, wenn auch der Bahnsteig frei ist.</figcaption>
+        </figure>
+        <ol>
+          <li>Wo treffen sich Zuege, die in Gegenrichtung fahren? Dort braucht es Platz zum Ausweichen.</li>
+          <li>Wo darf ein Zug warten, ohne jemanden aufzuhalten? Genau dort gehoert das Signal hin.</li>
+          <li>Ist hinter dem Signal auch der naechste Halt frei? Wenn nicht: Pfadsignal.</li>
+          <li>Zuege nehmen den kuerzesten erlaubten Weg und weichen nicht von selbst aus. Einwegsignale weisen ihnen ein Gleis zu.</li>
+        </ol>
+        <p>Sterne: einer fuers Loesen, einer fuer sparsames Bauen (Zahl hinter dem Stern bei Gleisen und Signalen), einer fuer eine kurze Zeit.</p>
       </section>
 
       <section id="aufgaben">

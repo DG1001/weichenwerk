@@ -6,6 +6,28 @@ Spielregeln und Bedienung aus Sicht der Spielenden: was das Spiel kann, wie es s
 
 Der Knopf **?** oben rechts oeffnet die Spielhilfe `help.html` in einem neuen Tab: erste Schritte, Bedienung (Handy/PC), Strecken und Verbindungen, Bruecken, Signale, Block- oder Pfadsignal, Ausweichgleise, Fahrzeuge und Staedte, jeweils mit Schemabildern. Bei den Optionen von Schiene/Strasse und Signal fuehren kurze Links direkt zum passenden Abschnitt. Die Hilfe funktioniert offline.
 
+## Raetsel
+
+Der Knopf **Raetsel** in der oberen Leiste oeffnet acht feste, kleine Karten. Ziel: Fracht mit mehreren vorgegebenen Zuegen von einer Ecke zur anderen bringen, mit knappem Gleis und wenigen Signalen, ohne dass sich die Zuege blockieren. Alle Raetsel sind von Anfang an waehlbar.
+
+| Nr. | Raetsel | Zuege | Gleise / Signale | Sparsam-Stern | Schnell-Stern | Worum es geht |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Um den See | 1 | 20 / 0 | 17 / 0 | 0:25 | Gleis ziehen |
+| 2 | Gegenverkehr | 2 | 0 / 4 | 0 / 3 | 1:10 | Signale an einem fertigen Ausweichgleis |
+| 3 | Platz schaffen | 2 | 8 / 4 | 4 / 4 | 1:15 | Ausweichgleis selbst bauen |
+| 4 | Zwei Zubringer | 2 | 0 / 2 | 0 / 1 | 1:35 | gemeinsames Endstueck, Pfadsignale |
+| 5 | Im Kreis | 3 | 0 / 4 | 0 / 2 | 2:05 | Richtungsgleise, richtiger Wartepunkt |
+| 6 | Drei Zuege | 3 | 12 / 8 | 5 / 4 | 2:05 | zwei Ausweichgleise oder eines mit Pfadsignalen |
+| 7 | Von Ecke zu Ecke | 2 | 28 / 4 | 24 / 4 | 1:20 | ganze Strecke planen, lange Zuege |
+| 8 | Vier Ecken | 4 | 40 / 8 | 35 / 4 | 2:02 | zwei Linien teilen sich eine Engstelle |
+
+- **Bauphase:** Es faehrt nichts, Geld spielt keine Rolle, nur das Budget zaehlt. **Gleis** folgt dem Finger Feld fuer Feld; Zurueckziehen kuerzt, auf vorhandenem Gleis endet die Linie, Loslassen baut sofort. **Signal** setzt per Antippen und schaltet reihum: Einweg, Gegenrichtung, beide Richtungen, entfernt. Knapp daneben getippt gilt das naechste passende Gleis. Ab Raetsel 4 ist zwischen Block- und Pfadsignal waehlbar; Antippen eines Signals anderer Art wandelt es zuerst um. **Weg** entfernt per Antippen oder Darueberziehen (beim Antippen zuerst das Signal). **Zurueck** nimmt bis zu 100 Schritte zurueck, **Leeren** entfernt alles Eigene. Vorgegebenes Gleis und Bahnsteige bleiben; Bahnsteige sind Sackgassen und nur am offenen Ende anschliessbar.
+- **Start:** Fehlt einem Zug der Hin- oder Rueckweg, nennt ihn das Spiel und startet nicht. Sonst stellen sich die Zuege an ihren Bahnsteigen auf; teilen sich mehrere einen Startbahnhof, kommen sie nacheinander aus dem Depot. Fracht ist immer genug da. Tempo 1x, 2x, 4x; umgebaut wird erst nach **Stopp**.
+- **Geloest**, wenn jeder Zug seine Ladungen (1 im ersten, sonst 2) abgeliefert hat. Sterne: geloest; hoechstens so viele Gleise und Signale wie angegeben; hoechstens die angegebene Zeit (Spielzeit, unabhaengig vom Tempo). Gespeichert wird der beste Versuch.
+- **Blockade:** Zuege stossen nie zusammen, sie halten. Stehen alle Zuege laenger als 6 Sekunden, oder ein einzelner laenger als 75 Sekunden, ist der Versuch beendet und das Spiel nennt, wer auf wen wartet. Der Bau bleibt zum Aendern stehen. Der gleiche Bau liefert immer das gleiche Ergebnis.
+- **Tipp** zeigt einen Hinweis, Antippen des Titels blendet die Aufgabe ein und aus, **#** faerbt die Signalbloecke, das Rahmensymbol passt die Karte ein.
+- Die freie Welt wird beim Oeffnen gespeichert und waehrend des Raetsels nie ueberschrieben. **Zurueck zur freien Welt** in der Raetselliste stellt sie unveraendert wieder her; auch nach Neuladen startet das Spiel in der freien Welt. Bau und Sterne jedes Raetsels bleiben im Browser gespeichert (nicht im exportierten Spielstand).
+
 ## Aufgaben (optional)
 
 Standard ist freies Bauen ohne Ziele. Im Panel oeffnet **Aufgaben** eine Liste mit zehn Aufgaben; **Aufgaben starten** schaltet sie fuer die aktuelle Welt ein. Es ist immer genau eine Aufgabe aktiv; ist sie erfuellt, gibt es die Praemie und die naechste wird freigeschaltet:
@@ -45,6 +67,7 @@ Der Knopf **Zu Koordinaten** im Seitenpanel (neben **Staedte**) oeffnet **Koordi
 - Handy quer (bis 980 px breit und 600 px hoch): Die Karte steht links, rechts eine Spalte mit den Werkzeugen oben und allen weiteren Bedienelementen darunter; die Spalte scrollt, die Karte bleibt stehen.
 - Touchscreen: Ein Finger verschiebt die Karte; der beruehrte Punkt bleibt unter dem Finger, schnelles Wischen laeuft kurz nach. Zwei Finger verschieben, zoomen (auseinander-/zusammenziehen) und drehen (Finger gegeneinander verdrehen). Tippen waehlt aus.
 - Schienen/Strassen auf dem Touchscreen: Mit einem Finger ziehen zeichnet die Vorschau, sobald sich der Finger bewegt. Ein zweiter Finger macht daraus eine Kamerageste und bricht nur ein noch laufendes Zeichnen ab; eine fertige Vorschau bleibt beim Zoomen/Verschieben erhalten. Waehrend des Zeichnens zeigt eine Lupe ueber dem Finger das Zielfeld vergroessert mit Fadenkreuz. Am Kartenrand gehalten scrollt die Karte mit und die Vorschau waechst weiter.
+- Auf Touch-Geraeten sind die Bedienelemente mindestens 44 px hoch; doppeltes Antippen von Knoepfen zoomt die Seite nicht, und Herunterwischen auf der Karte laedt sie nicht neu. Aussparungen am Bildschirmrand (Notch) werden beruecksichtigt.
 - Mausrad oder +/-: zoomen. Kamera-Symbol: ganze Karte einpassen.
 - Zuege halten zum Be-/Entladen und wenden danach als ganzer Verband wie in klassischen Transportsimulationen. Die Lok fuehrt auch auf der Rueckfahrt; es ist keine reale Rangieranimation.
 - Signalbloecke erlauben mehrere Zuege auf derselben Strecke. Belegte Bloecke bleiben bis zum letzten Wagen gesperrt.

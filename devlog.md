@@ -2,6 +2,16 @@
 
 Entwicklungsverlauf, neueste Eintraege zuerst. Spielregeln: [fachlich.md](fachlich.md), Technik: [technisch.md](technisch.md).
 
+## 2026-12-27 - Gleisraetsel, Bedienung am Handy
+
+- Rueckmeldung: Raetsel sollen darum gehen, mit wenig Gleis und Signalen Gueter mit mehreren Zuegen von einer Ecke zur anderen zu bringen, also Strecken einteilen und Ausweichgleise planen; ausserdem mehr Ausrichtung auf das Smartphone. Die bisherigen Aufgaben sind eher Wachstumsziele und bleiben daneben bestehen.
+- Neu: **Raetsel** mit acht eigenen Karten (`src/puzzles.js`). Knappes Budget, vorgegebene Zuege, Bauphase ohne Geld, Start, Erkennung von Blockaden mit Angabe wer auf wen wartet, drei Sterne, Tipps. Die freie Welt wird geparkt und nie ueberschrieben.
+- Die Karten sind durch Simulation abgestimmt, nicht geschaetzt: Fuer jede gibt es eine gepruefte Drei-Sterne-Loesung, und die naheliegende falsche Loesung blockiert. Dabei ergaben sich die Lektionen von selbst, z. B. reicht bei drei Zuegen ein Ausweichgleis nur mit Pfadsignalen, mit Blocksignalen braucht es zwei.
+- Fuer das Handy entworfen: Karte im Vollbild und ganz sichtbar, im Querformat gedreht, grosse Knoepfe unten bzw. rechts, Gleis folgt dem Finger und wird beim Loslassen gebaut, Signale durch Antippen umschalten (auch knapp daneben), Rueckgaengig statt Bestaetigen.
+- Freies Spiel am Handy: Bedienelemente ab 44 px, kein Doppeltipp-Zoom auf Knoepfen, kein Neuladen durch Herunterwischen, Rand fuer Notch-Geraete.
+- Leistung: Belegung der Zuege wird zwischengespeichert, wartende Zuege suchen nicht mehr bei jedem Schritt; bei mehreren wartenden Zuegen etwa halbe Rechenzeit.
+- Offen: auf echten Handys noch nicht ausprobiert, insbesondere Tempo 4x mit vier Zuegen auf schwachen Geraeten und Geraete mit Notch.
+
 ## 2026-11-02 - Karte am Touchpad verschieben
 
 - Rueckmeldung vom MacBook: Mit dem Touchpad liess sich die Karte nicht verschieben (nur mittlere Maustaste oder Umschalt + rechte Taste; ein Touchpad hat keine mittlere Taste). Jetzt verschiebt linkes Ziehen die Karte (mit Schiene/Strasse mit Umschalt); ein einfacher Klick waehlt bzw. baut wie bisher, erst ab 5 px Bewegung wird verschoben.

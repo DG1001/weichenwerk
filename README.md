@@ -23,6 +23,7 @@ Eine kleine, von OpenTTD inspirierte Eisenbahn- und Transportsimulation fuer den
 - Block- und Pfadsignale (PBS), Einwegsignale, Bruecken ueber Wasser
 - Werkzeug **Ausweichgleis mit Signalen**: Gleis, Weichen und vier Signale in einem Schritt
 - Wachsende Staedte, Darlehen, Monatsabrechnung, zufaellige Landschaften mit Seed
+- Acht **Gleisraetsel**: mehrere Zuege, wenig Gleis, wenige Signale; Strecke einteilen und Ausweichstellen planen, ohne dass sich die Zuege blockieren
 - Optionale **Aufgaben**, die aufeinander aufbauen und schwieriger werden; Standard bleibt freies Bauen
 - Eingebaute **Hilfe mit Bildern**, z. B. zu Block- vs. Pfadsignal und zum Bau von Ausweichgleisen
 
@@ -35,6 +36,7 @@ Eine kleine, von OpenTTD inspirierte Eisenbahn- und Transportsimulation fuer den
 | Karte verschieben | ein Finger | linke Maustaste ziehen (mit Schiene/Strasse: Umschalt + ziehen) oder mittlere Maustaste |
 | Zoomen | zwei Finger auseinander/zusammen | Mausrad |
 | Drehen | zwei Finger verdrehen | rechte Maustaste |
+| Raetsel: Signal setzen | Gleis antippen, erneut antippen schaltet um | Gleis anklicken |
 | Strecke zeichnen | mit einem Finger ziehen (Lupe zeigt das Zielfeld) | linke Maustaste ziehen |
 
 Am Handy fuellt die Karte den Bildschirm; Werkzeuge und Infos liegen hochkant unten, quer rechts. Ueber HTTPS (z. B. GitHub Pages) laesst sich Weichenwerk als App auf dem Startbildschirm installieren und offline spielen.
