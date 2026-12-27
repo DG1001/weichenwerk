@@ -23,7 +23,8 @@ Eine kleine, von OpenTTD inspirierte Eisenbahn- und Transportsimulation für den
 - Block- und Pfadsignale (PBS), Einwegsignale, Brücken über Wasser
 - Werkzeug **Ausweichgleis mit Signalen**: Gleis, Weichen und vier Signale in einem Schritt
 - Wachsende Städte, Darlehen, Monatsabrechnung, zufällige Landschaften mit Seed
-- Acht **Gleisrätsel**: mehrere Züge, wenig Gleis, wenige Signale; Strecke einteilen und Ausweichstellen planen, ohne dass sich die Züge blockieren
+- Fünfzehn **Gleisrätsel**: mehrere Züge, wenig Gleis, wenige Signale; Strecke einteilen und Ausweichstellen planen, ohne dass sich die Züge blockieren
+- **Rätsel-Editor**: eigene Rätsel bauen und als Link verschicken, ohne Konto und ohne Server
 - Optionale **Aufgaben**, die aufeinander aufbauen und schwieriger werden; Standard bleibt freies Bauen
 - Eingebaute **Hilfe mit Bildern**, z. B. zu Block- vs. Pfadsignal und zum Bau von Ausweichgleisen
 

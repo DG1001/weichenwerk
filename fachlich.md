@@ -8,7 +8,7 @@ Der Knopf **?** oben rechts öffnet die Spielhilfe `help.html` in einem neuen Ta
 
 ## Rätsel
 
-Der Knopf **Rätsel** in der oberen Leiste öffnet acht feste, kleine Karten. Ziel: Fracht mit mehreren vorgegebenen Zügen von einer Ecke zur anderen bringen, mit knappem Gleis und wenigen Signalen, ohne dass sich die Züge blockieren. Alle Rätsel sind von Anfang an wählbar.
+Der Knopf **Rätsel** in der oberen Leiste öffnet fünfzehn feste, kleine Karten und die Liste eigener und geteilter Rätsel. Ziel: Fracht mit mehreren vorgegebenen Zügen von einer Ecke zur anderen bringen, mit knappem Gleis und wenigen Signalen, ohne dass sich die Züge blockieren. Alle Rätsel sind von Anfang an wählbar.
 
 | Nr. | Rätsel | Züge | Gleise / Signale | Sparsam-Stern | Schnell-Stern | Worum es geht |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,13 +20,30 @@ Der Knopf **Rätsel** in der oberen Leiste öffnet acht feste, kleine Karten. Zi
 | 6 | Drei Züge | 3 | 12 / 8 | 5 / 4 | 2:05 | zwei Ausweichgleise oder eines mit Pfadsignalen |
 | 7 | Von Ecke zu Ecke | 2 | 28 / 4 | 24 / 4 | 1:20 | ganze Strecke planen, lange Züge |
 | 8 | Vier Ecken | 4 | 40 / 8 | 35 / 4 | 2:02 | zwei Linien teilen sich eine Engstelle |
+| 9 | Zu kurz | 2 | 7 / 4 | 5 / 4 | 1:22 | Länge des Ausweichgleises, nur Blocksignale |
+| 10 | Sammelgleis | 3 | 8 / 6 | 4 / 4 | 1:30 | drei Zubringer, Ausweichgleis vor dem Bahnsteig |
+| 11 | Ringtausch | 3 | 8 / 6 | 4 / 4 | 1:27 | drei Züge tauschen reihum die Plätze |
+| 12 | Über Kreuz | 4 | 10 / 8 | 8 / 4 | 1:16 | Kreuzung freihalten |
+| 13 | Der Engpass | 4 | 34 / 8 | 28 / 4 | 2:06 | zwei Ausweichgleise vor und hinter einer Engstelle |
+| 14 | Ringbahn | 4 | 40 / 6 | 34 / 4 | 1:41 | Ring statt Ausweichgleise |
+| 15 | Platztausch | 4 | 40 / 8 | 33 / 4 | 1:27 | vier Bahnhöfe, zweigleisige Mitte |
 
-- **Bauphase:** Es faehrt nichts, Geld spielt keine Rolle, nur das Budget zählt. **Gleis** folgt dem Finger Feld für Feld; Zurückziehen kürzt, auf vorhandenem Gleis endet die Linie, Loslassen baut sofort. **Signal** setzt per Antippen und schaltet reihum: Einweg, Gegenrichtung, beide Richtungen, entfernt. Knapp daneben getippt gilt das nächste passende Gleis. Ab Rätsel 4 ist zwischen Block- und Pfadsignal wählbar; Antippen eines Signals anderer Art wandelt es zuerst um. **Weg** entfernt per Antippen oder Darüberziehen (beim Antippen zuerst das Signal). **Zurück** nimmt bis zu 100 Schritte zurück, **Leeren** entfernt alles Eigene. Vorgegebenes Gleis und Bahnsteige bleiben; Bahnsteige sind Sackgassen und nur am offenen Ende anschließbar.
+- **Bauphase:** Es fährt nichts, Geld spielt keine Rolle, nur das Budget zählt. **Gleis** folgt dem Finger Feld für Feld; Zurückziehen kürzt, auf vorhandenem Gleis endet die Linie, Loslassen baut sofort. **Signal** setzt per Antippen und schaltet reihum: Einweg, Gegenrichtung, beide Richtungen, entfernt. Knapp daneben getippt gilt das nächste passende Gleis. Ab Rätsel 4 (außer 9) ist zwischen Block- und Pfadsignal wählbar; Antippen eines Signals anderer Art wandelt es zuerst um. **Weg** entfernt per Antippen oder Darüberziehen (beim Antippen zuerst das Signal). **Zurück** nimmt bis zu 100 Schritte zurück, **Leeren** entfernt alles Eigene. Vorgegebenes Gleis und Bahnsteige bleiben; Bahnsteige sind Sackgassen und nur am offenen Ende anschließbar.
 - **Start:** Fehlt einem Zug der Hin- oder Rückweg, nennt ihn das Spiel und startet nicht. Sonst stellen sich die Züge an ihren Bahnsteigen auf; teilen sich mehrere einen Startbahnhof, kommen sie nacheinander aus dem Depot. Fracht ist immer genug da. Tempo 1x, 2x, 4x; umgebaut wird erst nach **Stopp**.
 - **Gelöst**, wenn jeder Zug seine Ladungen (1 im ersten, sonst 2) abgeliefert hat. Sterne: gelöst; höchstens so viele Gleise und Signale wie angegeben; höchstens die angegebene Zeit (Spielzeit, unabhängig vom Tempo). Gespeichert wird der beste Versuch.
 - **Blockade:** Züge stoßen nie zusammen, sie halten. Stehen alle Züge länger als 6 Sekunden, oder ein einzelner länger als 75 Sekunden, ist der Versuch beendet und das Spiel nennt, wer auf wen wartet. Der Bau bleibt zum Ändern stehen. Der gleiche Bau liefert immer das gleiche Ergebnis.
-- **Tipp** zeigt einen Hinweis, Antippen des Titels blendet die Aufgabe ein und aus, **#** faerbt die Signalblöcke, das Rahmensymbol passt die Karte ein.
+- **Tipp** zeigt einen Hinweis, Antippen des Titels blendet die Aufgabe ein und aus, **#** färbt die Signalblöcke, das Rahmensymbol passt die Karte ein.
 - Die freie Welt wird beim Öffnen gespeichert und während des Rätsels nie überschrieben. **Zurück zur freien Welt** in der Rätselliste stellt sie unverändert wieder her; auch nach Neuladen startet das Spiel in der freien Welt. Bau und Sterne jedes Rätsels bleiben im Browser gespeichert (nicht im exportierten Spielstand).
+
+### Eigene Rätsel bauen und teilen
+
+- **Neues Rätsel bauen** in der Rätselliste öffnet den Editor mit einer leeren Karte, zwei Bahnhöfen in den Ecken und zwei Zügen. Jede Änderung wird sofort im Browser gespeichert; **Zurück** nimmt bis zu 100 Schritte zurück.
+- **Gelände:** Wiese, Wald, Feld, Wasser, Haus oder Werk wählen und mit dem Finger malen. Wasser, Häuser und Werke gehen nicht auf Gleis oder Bahnhöfe. Ein Werk gehört zum nächsten Bahnhof.
+- **Bahnhof:** freies Feld antippen setzt einen Bahnhof (zwei Felder, bis zu 6), erneutes Antippen dreht ihn. **Gleis** legt festes Gleis, das zum Rätsel gehört. **Weg** entfernt Gleis und Bahnhöfe (samt ihren Zügen); liegt dort keines, wird das Gelände zu Wiese.
+- **Vorgaben:** Titel, Aufgabe, Tipp, Kartengröße (7 bis 13 breit, 7 bis 18 hoch), Namen der Bahnhöfe, bis zu 4 Züge (von, nach, Fracht, 1 bis 3 Wagen), Budget (0 bis 99 Gleise, 0 bis 30 Signale), Ladungen je Zug (1 bis 5), Pfadsignale erlaubt oder nicht. Was ein Bahnhof liefert und annimmt, folgt aus den Zügen; dieselbe Fracht darf ein Bahnhof nicht zugleich liefern und annehmen. Beim Verkleinern entfällt, was außerhalb liegt.
+- **Testen** spielt das Rätsel unter echten Bedingungen, **Editor** führt zurück. **Teilen geht erst, wenn man es selbst gelöst hat.** Der eigene Bau setzt die Ziele für die Sterne; ein späterer Lauf ersetzt sie nur, wenn er weniger Gleise und Signale braucht oder bei gleicher Zahl schneller ist. Ändert man danach Karte, Züge oder Budget, muss man es neu lösen; Titel und Texte darf man frei ändern.
+- **Teilen** zeigt einen Link zum Kopieren, am Handy auch **Senden an ...**. Der Link enthält das ganze Rätsel (typisch 300 bis 600 Zeichen), aber nicht die Lösung. Es wird nichts hochgeladen.
+- **Link öffnen** startet das Rätsel sofort und legt es unter "Eigene und geteilte Rätsel" ab; die freie Welt bleibt unberührt. Alternativ den Link in der Rätselliste einfügen (nötig in der installierten App auf dem iPhone, die einen eigenen Speicher hat). Unvollständige oder beschädigte Links werden abgewiesen. Empfangene Rätsel lassen sich spielen, weiterschicken und löschen, aber nicht bearbeiten. Höchstens 100 Rätsel in der Liste.
 
 ## Aufgaben (optional)
 
@@ -144,7 +161,7 @@ Alte Spielstände mit Einzelfeldstationen bleiben kompatibel. Dies ist weiterhin
 
 Der Spielstand wird alle 15 Sekunden und beim Verlassen lokal gespeichert und beim nächsten Start automatisch fortgesetzt. Speichern/Laden ist auch manuell möglich. JSON-Export/-Import dient als portable Sicherung. Falls der Browser lokalen Speicher blockiert, bleibt der Export nutzbar. Ein bereits offener Tab mit der alten Version besitzt diese Funktion noch nicht.
 
-Im Depot lassen sich Zielstation, Fracht und Wagenzahl vor dem Kauf wählen. Die Fahrzeugliste erlaubt gezielte Auswahl und Start/Stopp. Leere, angehaltene Fahrzeuge am Bahnhof lassen sich verkaufen oder für einen neuen Zweistationenauftrag mit anderer Fracht/Wagenzahl einrichten. Entladen gibt Fracht am Ursprungsbahnhof ohne Einnahme zurück oder liefert sie bei einem passenden Empfänger ab. Ladeoptionen: verfügbare Fracht, Vollbeladung oder nicht laden. Wahlweise wendet der Zug klassisch oder faehrt schiebend zurück. Wagenzuwachs kostet $1.000 je Wagen; Verkauf erlöst 65 % des Kaufwerts. Für kurze Strecken die Wagenzahl reduzieren.
+Im Depot lassen sich Zielstation, Fracht und Wagenzahl vor dem Kauf wählen. Die Fahrzeugliste erlaubt gezielte Auswahl und Start/Stopp. Leere, angehaltene Fahrzeuge am Bahnhof lassen sich verkaufen oder für einen neuen Zweistationenauftrag mit anderer Fracht/Wagenzahl einrichten. Entladen gibt Fracht am Ursprungsbahnhof ohne Einnahme zurück oder liefert sie bei einem passenden Empfänger ab. Ladeoptionen: verfügbare Fracht, Vollbeladung oder nicht laden. Wahlweise wendet der Zug klassisch oder fährt schiebend zurück. Wagenzuwachs kostet $1.000 je Wagen; Verkauf erlöst 65 % des Kaufwerts. Für kurze Strecken die Wagenzahl reduzieren.
 
 ## Fahrzeugrettung
 

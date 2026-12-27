@@ -41,7 +41,7 @@ const PUZZLES = [
     rails: [[[1, 1], [5, 1], [5, 11], [9, 11]]],
     trains: [{ from: 0, to: 1, wagons: 2, cargo: "coal" }, { from: 1, to: 0, wagons: 2, cargo: "goods" }] },
   { id: "zechen", title: "Zwei Zubringer", track: 0, signals: 2, goal: 2, path: true, stars: { track: 0, signals: 1, time: 95 },
-    text: "Zeche und Farm teilen sich ein Kraftwerk mit einem Gleis. Neu: Pfadsignale. Ein Zug faehrt erst los, wenn sein ganzer Weg bis zum nächsten Halt frei ist.",
+    text: "Zeche und Farm teilen sich ein Kraftwerk mit einem Gleis. Neu: Pfadsignale. Ein Zug fährt erst los, wenn sein ganzer Weg bis zum nächsten Halt frei ist.",
     hint: "Ein Blocksignal prüft nur die Strecke, nicht den Bahnsteig dahinter. Setze Pfadsignale für beide Richtungen vor die Weiche, damit niemand auf dem gemeinsamen Stück wartet.",
     map: ["II.......II", "...........", "...........", "...........", "...........", "....www....", ".......ww..", "..ww..www..", "..www..ww..", "...ww......", "...........", "...........", "....III...."],
     stations: [{ name: "Zeche", tiles: [[0, 1], [0, 2]], produces: ["coal"] }, { name: "Farm", tiles: [[10, 1], [10, 2]], produces: ["grain"] }, { name: "Kraftwerk", tiles: [[5, 11], [5, 10]], accepts: ["coal", "grain"] }],
@@ -114,7 +114,7 @@ const PUZZLES = [
     map: ["II.........", "...........", "...........", "....f......", "....www....", "...wwwww...", "...wwwww...", "...wwwww...", "...wwwww...", "....www....", "......f....", "...........", "...........", ".........II"],
     stations: [{ name: "Zeche", tiles: [[0, 1], [1, 1]], produces: ["coal"], accepts: ["goods"] }, { name: "Fabrik", tiles: [[10, 12], [9, 12]], produces: ["goods"], accepts: ["coal"] }],
     trains: [{ from: 0, to: 1, wagons: 2, cargo: "coal" }, { from: 1, to: 0, wagons: 2, cargo: "goods" }, { from: 0, to: 1, wagons: 2, cargo: "coal" }, { from: 1, to: 0, wagons: 2, cargo: "goods" }] },
-  { id: "finale", title: "Alle durch die Mitte", track: 40, signals: 8, goal: 2, path: true, stars: { track: 33, signals: 4, time: 87 },
+  { id: "finale", title: "Platztausch", track: 40, signals: 8, goal: 2, path: true, stars: { track: 33, signals: 4, time: 87 },
     text: "Vier Bahnhöfe, vier Züge, jeder will auf den Platz seines Gegenübers. Alle müssen durch dieselbe Lücke zwischen den Seen.",
     hint: "Die Lücke ist zwei Felder breit: ein Gleis nach Süden, eines nach Norden, auf der ganzen Länge und noch ein Stück darüber hinaus. Vier Pfadsignale an den Enden genügen.",
     map: ["II.........", ".......f...", "...........", "..f......II", "...........", "www....wwww", "wwww..wwwww", "wwww..wwwww", "www....wwww", "...........", "hh.......f.", "...........", "h......f...", "...........", ".........II"],
@@ -613,7 +613,7 @@ function puzzleTrainState(train) {
   if (train.delivered >= puzzle.level.goal) return "fertig";
   if (!train.placed) return "im Depot";
   if (train.vehicle.servicePhase) return "am Bahnsteig";
-  return train.idle > 1 ? "wartet" : "faehrt";
+  return train.idle > 1 ? "wartet" : "fährt";
 }
 
 function renderPuzzleUi() {

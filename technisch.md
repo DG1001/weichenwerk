@@ -25,6 +25,7 @@ Alle Dateien sind klassische Skripte ohne Module und teilen einen globalen Gült
 
 10. `tasks.js`: Aufgaben-Modus; endet mit `initTasks();`
 11. `puzzles.js`: Rätsel-Modus; endet mit `initPuzzles();`
+12. `editor.js`: Rätsel-Editor und Teilen-Links; endet mit `initEditor();`
 
 Top-Level-Code darf keine Funktionen aus später geladenen Dateien aufrufen.
 
@@ -65,12 +66,20 @@ Bis 980 px Breite (`styles.css`, letzter Block) gilt ein Handy-Layout ohne JavaS
 
 ## Rätsel-Modus
 
-- `src/puzzles.js`: Liste `PUZZLES` (Karte als Textzeilen, Bahnhöfe, vorgegebenes Gleis als Eckpunkte, Züge, Budget, Sterne, Text, Tipp) und Zustand `puzzle` (`level`, `phase` = `build`/`run`/`won`/`failed`, `trains`, `undo`, `backup`). Neue Rätsel brauchen eine Drei-Sterne-Lösung in `tests/puzzles.cjs`.
+- `src/puzzles.js`: Liste `PUZZLES` (Karte als Textzeilen, Bahnhöfe, vorgegebenes Gleis als Eckpunkte, Züge, Budget, Sterne, Text, Tipp) und Zustand `puzzle` (`level`, `phase` = `build`/`run`/`won`/`failed`, im Editor `edit`, `trains`, `undo`, `backup`). Neue Rätsel brauchen eine Drei-Sterne-Lösung in `tests/puzzles.cjs`.
 - **Freie Welt:** `openPuzzle` speichert sie, parkt alle `game`-Felder, Kartengröße und Kamera als Referenzen in `puzzle.backup` und legt neue Objekte an; `leavePuzzle` setzt sie zurück. `saveGame` tut nichts, solange `puzzleActive()` gilt (Autosave, `pagehide`). Das Spielstandformat ist unverändert; Rätselkarten (z. B. 11 x 13) wären dort zu klein.
 - **Eigener Speicher:** localStorage `libre-transport-puzzles-v1` mit `solved` (Sterne, Gleise, Zeit) und `layouts` (`[x, y, links, signalcode]`). `applyPuzzleLayout` prüft Felder, Verbindungen, Signale und Budget und verwirft Ungültiges.
 - **Eingriffe in andere Dateien** (jeweils mit `typeof`-Schutz, da Tests nur einen Teil der Dateien laden): `update` ruft `updatePuzzle`; `previewConstruction`/`finishConstruction` rufen `tracePuzzle`/`finishPuzzleDrawing`; `drawingTool()` entscheidet für Maus und Touch, ob ein Finger zeichnet; `onCanvasClick` setzt Signale; `updateUi` ruft `updatePuzzleUi`. Gebaut wird weiter mit `confirmConstruction` und seiner Prüfung.
 - **Simulation:** feste Schritte von 0,04 s aus einem Restzeit-Zähler, daher unabhängig von Bildrate und Tempo. Keine Frachtproduktion, Monatsabrechnung oder Stadtwachstum. `puzzleBlockers` vergleicht die nächsten Belegungen eines wartenden Zuges mit denen der anderen.
 - **Oberfläche:** `body[data-mode="puzzle"]` blendet Leiste und Panels aus. `#puzzleHead`/`#puzzleBar` liegen oben/unten, im Handy-Querformat links/rechts. `fitPuzzleCamera` misst beide und passt die Karte in den freien Bereich ein; bei breiter Fläche dreht es die hochformatigen Karten um 90 Grad. `#puzzleLabels` sind HTML-Schilder, je Frame projiziert.
+
+### Editor und Teilen-Link
+
+- `src/editor.js`: Ein eigenes Rätsel ist ein normales Level; vorgegebenes Gleis steht als `given: [[x, y, links]]` statt als Eckpunkte. Im Zustand `edit` ändert der Editor das Level selbst: `changePuzzle` ändert eine Kopie, bringt sie mit `tidyPuzzleLevel` in die eine gültige Form (Verbindungen nur beidseitig, Prellbock-Enden, Fracht der Bahnhöfe aus den Zügen), prüft sie mit `checkPuzzleLevel` und übernimmt sie erst dann. Gleis wird mit `tracePuzzle`/`confirmConstruction` gezeichnet und mit `puzzleLayout` zurückgelesen.
+- **Nachweis:** `adoptAuthorRun` setzt `stars` aus einem einzigen Lauf des Autors, dadurch sind drei Sterne immer erreichbar. `stars.time === 0` heißt ungelöst. Ändern sich die Spielregeln (`puzzleRules`), verfällt der Nachweis.
+- **Code:** JSON-Liste mit Versionsnummer, Karte und Gleismasken lauflängenkodiert, UTF-8, base64url, dazu vier Zeichen Prüfsumme (erkennt abgeschnittene Links; keine Sicherheitsfunktion). `decodePuzzle` ist die einzige Eingangsprüfung, auch für den eigenen Speicher, und liefert bei jedem Fehler `null`. Texte werden gekürzt, von Steuerzeichen befreit und nur über `textContent`/`value` angezeigt. Eine Formatänderung braucht eine neue Versionsnummer; Version 1 muss lesbar bleiben, weil Links verschickt sind.
+- **Link:** `#r=<Code>` an der aktuellen Adresse, bei Start als Datei an der öffentlichen Adresse (`puzzleHome`). Der Teil hinter `#` wird nie an den Server geschickt. `openSharedLink` läuft beim Start und bei `hashchange` und entfernt den Code danach aus der Adresse.
+- **Speicher:** localStorage `libre-transport-own-puzzles-v1` = `[{id, code}]`, IDs `own-<n>` (eigene) und `got-<hash>` (empfangene). Vor jeder Änderung wird neu gelesen, weil ein Link einen zweiten Tab öffnet. Sterne und Bauten liegen beim Rätsel-Fortschritt.
 
 ## Aufgaben-Modus
 
@@ -160,8 +169,10 @@ Browser: unter Windows der feste Chrome-Pfad, sonst `$CHROME_PATH` oder Playwrig
 `node tests/passing-loop.cjs` baut ein Ausweichgleis von Hand (wie in der Hilfe) und mit dem Werkzeug und lässt jeweils zwei Züge gegeneinander pendeln: beide kreuzen sich wiederholt ohne Blockade, jede Richtung auf ihrem Gleis. Dazu Kosten, Seitenwahl und Ablehnung ungeeigneter Abschnitte.
 `node tests/tasks.cjs` prüft den Aufgaben-Modus: standardmäßig aus, Fortschritt erst ab Aufgabenstart, Prämie einmalig, Überspringen und Beenden, Stadtwachstum je Stadt, gemeinsame Strecke zweier Züge, Spielstände mit und ohne Aufgaben, Abweisung fehlerhafter Daten.
 `node tests/browser-tasks.cjs` prüft die Aufgaben-Oberfläche hoch, quer und am Desktop.
-`node tests/puzzles.cjs` löst alle acht Rätsel mit den echten Baufunktionen und drei Sternen, prüft dass naheliegende falsche Lösungen blockieren und der Grund genannt wird, dazu Budget, vorgegebenes Gleis, Entfernen, Rückgängig, gespeicherte Bauten, Unabhängigkeit von der Bildrate und die unveränderte freie Welt. Mit einer Rätsel-ID (z. B. `vier`) läuft nur dieses.
+`node tests/puzzles.cjs` löst alle fünfzehn Rätsel mit den echten Baufunktionen und drei Sternen, prüft dass naheliegende falsche Lösungen blockieren und der Grund genannt wird, dazu Budget, vorgegebenes Gleis, Entfernen, Rückgängig, gespeicherte Bauten, Unabhängigkeit von der Bildrate und die unveränderte freie Welt. Mit einer Rätsel-ID (z. B. `vier`) läuft nur dieses.
 `node tests/browser-puzzles.cjs` prüft den Rätsel-Modus mit echten Touch-/Mausgesten auf 390 x 844, 320 x 568, 844 x 390 und 1440 x 900 (einzeln per Argument, z. B. `390x844`): jede Karte passt zwischen die Bedienelemente, Knöpfe ab 44 px Höhe, Zeichnen, Entfernen, Signale, Blockade, Lösung, Rückkehr. Gerendert wird nur für Screenshots.
+`node tests/editor.cjs` prüft den Editor: Gelände, Bahnhöfe, festes Gleis, Vorgaben, Rückgängig, Teilen erst nach eigener Lösung, Verfall des Nachweises, Hin- und Rückweg des Codes, abgeschnittene, veränderte und böswillige Codes, Lösen eines empfangenen Rätsels mit drei Sternen, beschädigten Speicher und die unveränderte freie Welt.
+`node tests/browser-editor.cjs` baut mit echten Touch-/Mausgesten ein Rätsel, löst und teilt es und öffnet den Link als zweiter Spieler, auf denselben vier Bildschirmgrößen (einzeln per Argument); dazu keine Netzabrufe, Text aus Links nur als Text, kaputte Links.
 `node tests/browser-graphics.cjs` prüft die Grafikstufen bei dreifacher Geräte-Pixeldichte: Vorgabe Handy/Desktop, Pixeldichte je Stufe, höchstens 30 Bilder/s bei Akku sparen, Wahl bleibt nach Neuladen.
 `node tests/browser-pwa.cjs` startet einen lokalen Server auf `127.0.0.1` und prüft Manifest und Icons, dass jede von den Seiten geladene Datei vorab gespeichert wird, dass der Service Worker die Seite übernimmt, Spiel und Hilfe offline laden und der Start als Datei unberührt bleibt.
 `node tests/browser-help.cjs` prüft die Spielhilfe: offline, Inhaltsverzeichnis und Abschnitte, gezeichnete Schemabilder, kein Überlauf auf Handy/Desktop, Hilfe-Knopf in der Leiste (hoch, quer, Desktop) und Links bei den Werkzeugoptionen.

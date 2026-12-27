@@ -600,7 +600,7 @@ function buyVehicle(type, options = {}) {
   game.nextVehicleId += 1;
   game.vehicles.push(vehicle);
   beginStationService(vehicle,true);
-  log(`${type === "train" ? "Zug" : "Truck"} ${vehicle.id + 1} faehrt ${selectedStation.name} - ${route.station.name}.`);
+  log(`${type === "train" ? "Zug" : "Truck"} ${vehicle.id + 1} fährt ${selectedStation.name} - ${route.station.name}.`);
   selectVehicle(vehicle);
 }
 

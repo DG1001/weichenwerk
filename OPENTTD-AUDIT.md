@@ -18,7 +18,7 @@ Die Browser-Version hatte zuvor ausschließlich eine schiebende Rückfahrt imple
 | Wagen | Wagenzahl beim Kauf wählbar; am Bahnhof angehalten und leer umrüstbar. Passende Kapazität, Farbe und Fenster. | Kein physisches Depot, keine individuellen Wagentypen oder Lokauswahl. |
 | Kapazität | Zugkapazität orientiert sich an der sichtbaren Wagenzahl. | Sehr kurze Strecken nutzen ein vereinfachtes einzelnes Fahrzeug mit kleiner Kapazität. |
 | Frachtkette | Kohle/Getreide -> Fabrik -> Waren -> Städte. Fabrik braucht angelieferte Rohstoffe. Passagiere zwischen Städten. | Stark vereinfachte Produktionskette; keine weiteren Industrien, saisonalen Schwankungen oder Industriewachstum. |
-| Produktion | Monatsausstoss auf 30 Spieltage normiert. Mehrere Stationen teilen dieselbe Quelle statt sie zu vervielfachen. | Gleichmäßige Verteilung ohne OpenTTD-Stationsbewertung oder Cargodist. |
+| Produktion | Monatsausstoß auf 30 Spieltage normiert. Mehrere Stationen teilen dieselbe Quelle statt sie zu vervielfachen. | Gleichmäßige Verteilung ohne OpenTTD-Stationsbewertung oder Cargodist. |
 | Entladen | Nur bei passender Annahme; keine erneute Bezahlung leerer Fahrzeuge; Restfracht bleibt erhalten. | Keine Transfer-/Feeder-Aufträge, Frachtalterung oder Entfernungs-/Zeit-Tariftabellen. |
 | Routenwahl | Manuelle Ziele, Zweistationenaufträge, Ladeoptionen, gerichtete Routensuche mit Einwegsignalen und alternative Rückfahrt beim Wenden. | Keine Mehrstopp-Fahrpläne, YAPF-Gewichtung oder Wegpunkte. |
 | Streckenunterbrechung | Unterbrechung voraus stoppt; Abriss bereits geräumter Gleise verhindert eine freie Vorwärtsfahrt nicht. Am Ziel wird bei Bedarf eine andere Rückroute gesucht. | Keine laufende Umleitung während der Fahrt. |

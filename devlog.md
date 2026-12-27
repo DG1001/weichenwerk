@@ -2,6 +2,15 @@
 
 Entwicklungsverlauf, neueste Einträge zuerst. Spielregeln: [fachlich.md](fachlich.md), Technik: [technisch.md](technisch.md).
 
+## 2026-12-27 - Rätsel-Editor, Teilen per Link, sieben neue Rätsel, Umlaute
+
+- **Umlaute:** Rückfrage, warum auf dem Knopf "Raetsel" steht. Die ersten Texte waren so geschrieben, und Claude hatte das beim Anlegen der `CLAUDE.md` als Regel festgehalten; einen technischen Grund gab es nicht. Oberfläche, Hilfe und Doku nutzen jetzt ä, ö, ü und ß. IDs, Anker und Speicherschlüssel sind unverändert. Neue Welten haben dadurch Städte namens Grünau und Südmarkt; alte Spielstände behalten ihre Namen.
+- **Editor und Teilen-Link:** eigene Rätsel am Handy bauen, selbst lösen, als Link verschicken. Das ganze Rätsel steckt im Link hinter dem `#`, daher kein Server und kein Konto. Teilen geht erst nach eigener Lösung: So ist jedes geteilte Rätsel lösbar, und der Bau des Autors setzt die Sterne.
+- **Sieben neue Rätsel** (9 bis 15), wieder durch Simulation abgestimmt, mit geprüfter Drei-Sterne-Lösung und je ein bis drei scheiternden Bauten. Verworfen: eine einfache Kreuzung mit zwei Zügen (löst sich ohne Signale) und ein kurzer mit einem langen Zug (kein Unterschied zu Rätsel 3).
+- Beim Testen gefunden und behoben: Nach dem Lösen ließ sich das Budget nicht mehr unter die eigene Lösung senken (Meldung "Sterne sind ungültig").
+- Tests: TESTERGEBNIS
+- Offen: Editor und Teilen auf echten Handys, besonders das Teilen-Menü und Links aus Messengern in die installierte App.
+
 ## 2026-12-27 - Gleisrätsel, Bedienung am Handy
 
 - Rückmeldung: Rätsel sollen darum gehen, mit wenig Gleis und Signalen Güter mit mehreren Zügen von einer Ecke zur anderen zu bringen, also Strecken einteilen und Ausweichgleise planen; außerdem mehr Ausrichtung auf das Smartphone. Die bisherigen Aufgaben sind eher Wachstumsziele und bleiben daneben bestehen.
