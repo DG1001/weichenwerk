@@ -10,6 +10,7 @@ Entwicklungsverlauf, neueste Eintraege zuerst. Spielregeln: [fachlich.md](fachli
 - Fuer das Handy entworfen: Karte im Vollbild und ganz sichtbar, im Querformat gedreht, grosse Knoepfe unten bzw. rechts, Gleis folgt dem Finger und wird beim Loslassen gebaut, Signale durch Antippen umschalten (auch knapp daneben), Rueckgaengig statt Bestaetigen.
 - Freies Spiel am Handy: Bedienelemente ab 44 px, kein Doppeltipp-Zoom auf Knoepfen, kein Neuladen durch Herunterwischen, Rand fuer Notch-Geraete.
 - Leistung: Belegung der Zuege wird zwischengespeichert, wartende Zuege suchen nicht mehr bei jedem Schritt; bei mehreren wartenden Zuegen etwa halbe Rechenzeit.
+- Tests: alle Tests ohne Browser bestehen. Browser: `puzzles` (vier Bildschirmgroessen), `layout`, `tasks`, `touch`, `mouse-pan`, `help`, `graphics`, `signal-controls`, `pwa`, `startup`, `pbs`, `railway`, `cab` bestehen. `bridges` laeuft im Container in ein Screenshot-Zeitlimit, auf dem Stand vor dieser Aenderung an derselben Stelle (Software-WebGL). Nicht gelaufen: `browser`, `assets`, `construction`, `coordinates`, `curves`, `depot-returns`, `landscape`, `physics`, `towns`.
 - Offen: auf echten Handys noch nicht ausprobiert, insbesondere Tempo 4x mit vier Zuegen auf schwachen Geraeten und Geraete mit Notch.
 
 ## 2026-11-02 - Karte am Touchpad verschieben
